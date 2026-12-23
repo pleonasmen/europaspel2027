@@ -153,10 +153,10 @@ footer{background:var(--pi);border-top:1px solid var(--line);color:var(--dim);fo
 .tree{position:relative;height:560px;margin-top:22px}
 .tree svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.tree svg.v{display:none}
 .tree path{fill:none;stroke-width:3.5;vector-effect:non-scaling-stroke;transition:opacity .2s}.tree path.w{stroke:var(--ink)}.tree path.l{stroke:var(--rose);stroke-dasharray:8 6}
-.tree path.on{stroke-width:7}.tree path.off{opacity:.22}.tree .el.off{opacity:.35}.tree .nd.off{background:var(--sky);color:light-dark(#5a678a,#8494c0);box-shadow:inset 0 0 0 1px var(--line)}.tree .nd.off .when{color:inherit}
+.tree path.on{stroke-width:7}.tree path.off{opacity:.22}.tree .el.off{opacity:.35}.tree .nd.off{background:var(--sky);color:light-dark(#5a678a,#8494c0);box-shadow:inset 0 0 0 1px var(--line)}
 .nd,.el{position:absolute;left:var(--a);top:var(--b);transform:translate(-50%,-50%);transition:opacity .2s}
 .nd{width:19%;min-height:88px;padding:10px 8px;border:0;border-radius:10px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px light-dark(#8c9cc4,#4a5fa3);text-align:center;line-height:1.2}
-.nd small{display:block;font-size:14px}.nd b{display:block;font-size:19px;margin:2px 0}.nd .when{color:var(--dim)}.nd .when span{display:block}
+.nd small{display:block;font-size:14px}.nd b{display:block;font-size:19px;margin:2px 0}
 .nd.end{background:var(--panel);box-shadow:inset 0 0 0 2px var(--arc)}.nd.e3{background:var(--blue);color:#fff;box-shadow:none}.nd.e0{background:light-dark(#d3dbea,#060a16);box-shadow:inset 0 0 0 1.5px var(--edge)}
 .nd.end small{font-size:16px;font-weight:700}.nd.end b{font-size:15px;font-weight:400}
 .nd[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}

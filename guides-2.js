@@ -1,6 +1,6 @@
 // Deep guides, part 2: Reykjavík, Lugano, Craiova, Bern, Wien, Riga, Mostar, Banja Luka, Celje. Same shape as guides.js.
 const ARN = ['Uppsala C → Arlanda', 'Tåg, ungefär 18 minuter.', 't001'];
-const KVAL1 = 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen.';
+const KVAL1 = 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen.';
 const KVAL2 = stad => `Går direkt in i kvalomgång 2, precis som vi. Blir det ${stad} vet vi det redan på lottningsdagen.`;
 const LAST = 'läst 23 dec 2026';
 

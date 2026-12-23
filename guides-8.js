@@ -1,5 +1,5 @@
 // Deep guides, part 8: the playoff clubs that can host at home.
-const PLAYOFF = 'Mästarna här går troligen direkt in i playoff. Vi kan mötas där efter två vinster, och lottningen är den 2 augusti.';
+const PLAYOFF = 'Mästarna här går troligen direkt in i playoff. Vi kan mötas där efter två vinster.';
 const DAN = [['En öl, tack', 'En øl, tak'], ['Skål', 'Skål'], ['Tack', 'Tak'], ['Heja Sirius!', 'Kom så, Sirius!']];
 const POL = [['En öl, tack', 'Jedno piwo, proszę'], ['Skål', 'Na zdrowie'], ['Tack', 'Dziękuję'], ['Heja Sirius!', 'Do boju, Sirius!']];
 
@@ -114,7 +114,7 @@ Object.assign(GUIDES, {
   bodo: {
     city: 'Bodø', club: 'bodo-glimt', land: 'Norge', sky: ['#ffe3b0', '#8fb7cf'], ink: '#1d3045', mid: '#4a6b86',
     lead: 'Norr om polcirkeln, med arenan mitt emellan flygplatsen och hamnen.',
-    first: 'Redan norska mästare för 2026. De går troligen direkt in i playoff, där vi kan mötas efter två vinster. Lottningen är den 2 augusti.',
+    first: 'Redan norska mästare för 2026. De går troligen direkt in i playoff, där vi kan mötas efter två vinster.',
     route: [
       ARN,
       ['Flyg till Bodø', 'SAS flyger direkt från Arlanda en del av året, enligt linjelistan i december 2026. Annars via Oslo eller Trondheim.', 't004 bowv'],
@@ -470,8 +470,6 @@ Object.assign(SOURCES, {
   t054: ['ERR: ölpriset på Rådhustorget', 'https://www.err.ee/1610079976/soojal-suvepaeval-valitseb-tallinna-raekoja-platsi-restoranides-tuhjus', 'juli 2026'],
   t055: ['Wikipedia: Meze', 'https://en.wikipedia.org/wiki/Meze', 'läst 23 dec 2026'],
   t056: ['Wikipedia: modernismen i Kaunas', 'https://en.wikipedia.org/wiki/Modernist_Kaunas:_Architecture_of_Optimism,_1919%E2%80%931939', 'läst 23 dec 2026'],
-  t057: ['Wikipedia: Batumis flygplats', 'https://en.wikipedia.org/wiki/Batumi_International_Airport', 'läst 23 dec 2026'],
-  t058: ['Wikipedia: Ali och Nino', 'https://en.wikipedia.org/wiki/Ali_and_Nino_(sculpture)', 'läst 23 dec 2026'],
   t059: ['Wikipedia: Jerevans flygplats', 'https://en.wikipedia.org/wiki/Zvartnots_International_Airport', 'läst 23 dec 2026'],
   t060: ['Wikipedia: tiden i Armenien', 'https://en.wikipedia.org/wiki/Armenia_Time', 'läst 23 dec 2026'],
   t061: ['Wikivoyage: Belfast', 'https://en.wikivoyage.org/wiki/Belfast', 'läst 23 dec 2026'],

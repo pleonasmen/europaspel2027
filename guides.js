@@ -104,7 +104,7 @@ const GUIDES = {
   belgrad: {
     city: 'Belgrad', club: 'red-star', land: 'Serbien', sky: ['#ffd0c2', '#e23a3f'], ink: '#33101f', mid: '#8f1830',
     lead: 'Europas mest omtalade spelartunnel, 50 000 på läktarna och kafana till sent.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen.',
     route: [
       ['Uppsala C → Arlanda', 'Tåg, ungefär 18 minuter.', 't001'],
       ['Flyg till Belgrad (BEG)', 'Direktflyg från Arlanda med Air Serbia, enligt linjelistan i december 2026.', 't004'],
@@ -148,7 +148,7 @@ const GUIDES = {
   bratislava: {
     city: 'Bratislava', club: 'slovan', land: 'Slovakien', sky: ['#cdeeff', '#4aa3e0'], ink: '#0c2f4f', mid: '#1f6ba5',
     lead: 'Den enklaste bortaresan av alla: landa i Wien, ta bussen och gå till matchen.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen.',
     route: [
       ['Uppsala C → Arlanda', 'Tåg, ungefär 18 minuter.', 't001'],
       ['Flyg till Wien (VIE)', 'Direktflyg från Arlanda med Austrian och Ryanair, enligt linjelistan i december 2026.', 't004'],
@@ -190,7 +190,7 @@ const GUIDES = {
   baku: {
     city: 'Baku', club: 'qarabag', land: 'Azerbajdzjan', sky: ['#ffe1a3', '#f08a3c'], ink: '#062f35', mid: '#0f6a70',
     lead: 'Den långa resan. Kaspiska havet, visum och en arena uppkallad efter en linjedomare.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir det klart 14 juli, och visumet tar tre arbetsdagar.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir det klart först strax före första matchen, och visumet tar tre arbetsdagar.',
     route: [
       ['Sök e-visum', 'evisa.gov.az, omkring 25 dollar, tre arbetsdagar. Passet ska gälla minst tre månader till.', 'lou b04'],
       ['Flyg till Baku (GYD)', 'Ingen direktlinje från Arlanda i linjelistan från december 2026. Byt till exempel i Istanbul, som har direktflyg till båda.', 't004 t015'],
@@ -376,7 +376,7 @@ const GUIDES = {
   razgrad: {
     city: 'Razgrad', club: 'ludogorets', land: 'Bulgarien', sky: ['#f3f0b8', '#7fb04f'], ink: '#1d2b14', mid: '#3c6424',
     lead: 'Småstaden som blev mästare fjorton år i rad. Få har varit här, och det är hela poängen.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen.',
     route: [
       ['Uppsala C → Arlanda', 'Tåg, ungefär 18 minuter.', 't001'],
       ['Flyg till Varna (VAR)', 'Närmaste större flygplats, 12 mil bort. Charterflyg går på sommaren. Bukarest är också ett alternativ.', 'sgr'],
@@ -417,7 +417,7 @@ const GUIDES = {
   dublin: {
     city: 'Dublin', club: 'shamrock', land: 'Irland', sky: ['#dfeee9', '#5fae9c'], ink: '#0d2f2b', mid: '#17685c',
     lead: 'Åk spårvagn till ändstationen, se klubben som var hemlös i 22 år och ta sista pinten i stan.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen.',
     route: [
       ['Uppsala C → Arlanda', 'Tåg, ungefär 18 minuter.', 't001'],
       ['Flyg till Dublin (DUB)', 'Direktflyg från Arlanda med Ryanair och SAS, enligt linjelistan i december 2026.', 't004'],

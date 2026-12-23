@@ -250,7 +250,7 @@ Object.assign(GUIDES, {
   tiraspol: {
     city: 'Tiraspol', base: 'Chișinău', club: 'sheriff', land: 'Moldavien', sky: ['#efe3d6', '#c7b3a6'], ink: '#2f2b38', mid: '#8a4a48',
     lead: 'UD avråder från icke nödvändiga resor till Transnistrien. Vi tipsar därför bara om Chișinău, där matchen kan spelas.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart 14 juli. Boka inget förrän Uefa har bekräftat arenan. Spelas matchen i Tiraspol är vårt råd att se den hemifrån.',
+    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen. Boka inget förrän Uefa har bekräftat arenan. Spelas matchen i Tiraspol är vårt råd att se den hemifrån.',
     route: [
       TRANS,
       ARN,

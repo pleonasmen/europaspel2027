@@ -202,7 +202,7 @@ Object.assign(GUIDES, {
   turku: {
     city: 'Åbo (Turku)', base: 'Turku', club: 'inter-turku', land: 'Finland', sky: ['#dcecf5', '#f2c9a0'], ink: '#1c2c44', mid: '#3a6ea5',
     lead: 'Bortaresan du kan göra med båt från Stockholm. Sedan öl i en gammal skola.',
-    first: 'Inter är redan klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen. Båten hinner du ändå boka.',
+    first: 'Inter är redan klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen. Båten hinner du ändå boka.',
     route: [
       ['Uppsala C → Stockholm', 'Tåg, 30–40 minuter. Sedan till färjeterminalen.', 't052'],
       ['Färja Stockholm–Åbo', 'Går både på dagen och över natten. Med nattbåten är du framme på morgonen.', 't086 tuwv'],
@@ -291,7 +291,7 @@ Object.assign(GUIDES, {
   runavik: {
     city: 'Runavík', base: 'Tórshavn', club: 'nsi', land: 'Färöarna', sky: ['#d6e4ea', '#9fbcc6'], ink: '#1d2f3a', mid: '#4c7a5a',
     lead: 'Mästarna från en by vid fjorden. Bo och drick i Tórshavn, en tunnel bort.',
-    first: 'NSÍ är redan klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen. Flygen till Färöarna är få, så håll koll tidigt.',
+    first: 'NSÍ är redan klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen. Flygen till Färöarna är få, så håll koll tidigt.',
     route: [
       ARN,
       ['Flyg till Vágar (FAE)', 'Ingen direktlinje från Arlanda i linjelistan från december 2026. Från Köpenhamn flyger Atlantic Airways och SAS.', 't004 t090'],

@@ -42,7 +42,7 @@ Object.assign(GUIDES, {
   sjymkent: {
     city: 'Sjymkent', club: 'ordabasy', land: 'Kazakstan', sky: ['#fbe3b8', '#e8a866'], ink: '#2a2536', mid: '#2f7f9e',
     lead: 'Den längsta resan vi kan få. Sidenvägen, 35 grader och en klubb som redan är mästare.',
-    first: 'Ordabasy är klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart 14 juli, en vecka före första matchen. Det är kort om tid för en resa på nästan 400 mil, så kolla flygen redan när vi är lottade.',
+    first: 'Ordabasy är klara mästare och börjar i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen. Det är kort om tid för en resa på nästan 400 mil, så kolla flygen redan när vi är lottade.',
     route: [
       ARN,
       ['Flyg till Sjymkent (CIT)', 'Ingen direktlinje från Arlanda i linjelistan från december 2026. Byt till exempel i Istanbul.', 't004 t073'],
@@ -183,7 +183,7 @@ Object.assign(GUIDES, {
 
 Object.assign(STORIES, {
   ordabasy26: ['Mästare på någon annans match', '2026', ['sjymkent'], 'I oktober 2026 ledde Ordabasy ligan med Kairat från Almaty tätt efter. Mot Zjenis hemma blev det bara 1–1.|Sedan spelade Kairat 2–2 mot Aktobe den 25 oktober. Ordabasy var mästare för andra gången.|De vann cupen också. Klubbens smeknamn är de blåvita.', 'wor wkl', ['legia-sjymkent', 'arken']],
-  'legia-sjymkent': ['Legia på Sidenvägen', '2023', ['sjymkent'], 'Sommaren 2023 fick Legia Warszawa åka till Sjymkent i kvalet till Conference League. 18 056 såg Ordabasy ta 2–2 mot den polska storklubben.|I Warszawa vann Legia med 3–2. Ett enda mål skilde lagen efter två matcher och hundratals mil.', 'sle wor', ['ordabasy26', 'kvaratskhelia']],
+  'legia-sjymkent': ['Legia på Sidenvägen', '2023', ['sjymkent'], 'Sommaren 2023 fick Legia Warszawa åka till Sjymkent i kvalet till Conference League. 18 056 såg Ordabasy ta 2–2 mot den polska storklubben.|I Warszawa vann Legia med 3–2. Ett enda mål skilde lagen efter två matcher och hundratals mil.', 'sle wor', ['ordabasy26', 'tre-sekunder']],
   'malmo-apollon': ['Sex mål i Malmö', '1986', ['limassol'], 'Hösten 1986 mötte Malmö FF Apollon från Limassol i Cupvinnarcupens första omgång. På Cypern vann Apollon med 2–1.|Hemma vann Malmö med 6–0.|En förlust med ett mål på Cypern är alltså ingen katastrof. Djurgården bevisade samma sak 2025.', 'wpl', ['tankovic', 'malmo']],
   'latta-brigaden': ['Lätta brigadens första guld', '2023', ['limassol'], 'Aris bildades 1930 och kallas Lätta brigaden. I 93 år stod de i skuggan av AEL och Apollon, som delar både stad och arena med dem.|Våren 2023 vann de sin första ligatitel. I kvalet samma sommar gjorde de elva mål på BATE Borisov på två matcher.|Hösten slutade i Europa Leagues gruppspel.', 'wls3', ['telegrammet', 'malmo-apollon']],
   tankovic: ['Svensken som sänkte Djurgården', '2025', ['paphos', 'limassol'], 'I mars 2025 mötte Djurgården Pafos i Conference Leagues åttondelsfinal. På Cypern gjorde Muamer Tankovic matchens enda mål, för hemmalaget.|En vecka senare vann Djurgården med 3–0 i Stockholm. De var i europeisk kvartsfinal för första gången sedan 1950-talet.', 'fdd fdk', ['malmo-apollon', 'elva-ar']],

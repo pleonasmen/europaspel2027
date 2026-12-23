@@ -29,7 +29,6 @@
 <url><loc>https://europaspel2027.se/tallinn/</loc></url>
 <url><loc>https://europaspel2027.se/nicosia/</loc></url>
 <url><loc>https://europaspel2027.se/kaunas/</loc></url>
-<url><loc>https://europaspel2027.se/batumi/</loc></url>
 <url><loc>https://europaspel2027.se/linz/</loc></url>
 <url><loc>https://europaspel2027.se/jerevan/</loc></url>
 <url><loc>https://europaspel2027.se/belfast/</loc></url>
@@ -85,6 +84,7 @@
 <url><loc>https://europaspel2027.se/klubb-dynamo-kyiv/</loc></url>
 <url><loc>https://europaspel2027.se/klubb-polissya/</loc></url>
 <url><loc>https://europaspel2027.se/klubb-rangers/</loc></url>
+<url><loc>https://europaspel2027.se/klubb-maccabi-tel-aviv/</loc></url>
 <url><loc>https://europaspel2027.se/klubb-hapoel-beer-sheva/</loc></url>
 <url><loc>https://europaspel2027.se/klubb-maccabi-haifa/</loc></url>
 <url><loc>https://europaspel2027.se/klubb-apoel/</loc></url>
@@ -157,8 +157,6 @@
 <url><loc>https://europaspel2027.se/spar-supercupen/</loc></url>
 <url><loc>https://europaspel2027.se/spar-piloterna/</loc></url>
 <url><loc>https://europaspel2027.se/spar-rangers-kaunas/</loc></url>
-<url><loc>https://europaspel2027.se/spar-kvaratskhelia/</loc></url>
-<url><loc>https://europaspel2027.se/spar-hangarna/</loc></url>
 <url><loc>https://europaspel2027.se/spar-linz65/</loc></url>
 <url><loc>https://europaspel2027.se/spar-lask-celtic/</loc></url>
 <url><loc>https://europaspel2027.se/spar-oster/</loc></url>

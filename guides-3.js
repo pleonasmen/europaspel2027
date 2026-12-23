@@ -1,4 +1,4 @@
-// Deep guides, part 3: Larnaca, Gibraltar, Tallinn, Nicosia, Kaunas, Batumi, Linz, Jerevan, Belfast, Tbilisi, Sofia, Split.
+// Deep guides, part 3: Larnaca, Gibraltar, Tallinn, Nicosia, Kaunas, Linz, Jerevan, Belfast, Tbilisi, Sofia, Split.
 Object.assign(SOURCES, {
   lla: ['LiberoGuide: Larnaca', 'https://liberoguide.com/larnaca/', 'odaterad'],
   lal: ['LiberoGuide: AEK Larnaca', 'https://liberoguide.com/aek-larnaca/', 'odaterad'],
@@ -26,14 +26,6 @@ Object.assign(SOURCES, {
   wap: ['Wikipedia: Champions League-slutspelet 2012', 'https://en.wikipedia.org/wiki/2011%E2%80%9312_UEFA_Champions_League_knockout_phase', LAST],
   wvk: ['Wikivoyage: Kaunas', 'https://en.wikivoyage.org/wiki/Kaunas', LAST],
   wds: ['Wikipedia: Darius och Girėnas-stadion', 'https://en.wikipedia.org/wiki/Darius_and_Gir%C4%97nas_Stadium', LAST],
-  wlb: ['Wander-Lush: Batumi', 'https://wander-lush.org/things-to-do-in-batumi-georgia/', '7 feb 2026'],
-  wla2: ['Wander-Lush: Batumis flygplats', 'https://wander-lush.org/batumi', '13 okt 2026'],
-  wlt: ['Wander-Lush: Tbilisi–Batumi', 'https://wander-lush.org/tbilisi-to-batumi-train-bus/', '2 aug 2026'],
-  wku: ['Wander-Lush: Kutaisis flygplats', 'https://wander-lush.org/kutaisi-airport-to-city/', '11 nov 2026'],
-  wvu: ['Wikivoyage: Batumi', 'https://en.wikivoyage.org/wiki/Batumi', LAST],
-  wba: ['Wikipedia: Batumi Arena', 'https://en.wikipedia.org/wiki/Batumi_Arena', '3 dec 2026'],
-  e11: ['11v11: Maccabi–Sheriff 30 juli 2026', 'https://www.11v11.com/matches/maccabi-tel-aviv-v-fc-sheriff-tiraspol-30-july-2026-394039/', 'via sökresultat dec 2026'],
-  smo: ['Sports Mole: Maccabi–CSKA Sofia', 'https://www.sportsmole.co.uk/football/maccabi-tel-aviv/europa-league/preview/m-tel-aviv-vs-cska-sofia-prediction-team-news-lineups_602375.html', 'aug 2026, via sökresultat'],
   fco: ['GOV.UK: Georgien', 'https://www.gov.uk/foreign-travel-advice/georgia', '21 dec 2026'],
   lli: ['LiberoGuide: Linz', 'https://liberoguide.com/linz/', 'odaterad'],
   lls: ['LiberoGuide: LASK', 'https://liberoguide.com/lask/', 'odaterad'],
@@ -304,51 +296,6 @@ Object.assign(GUIDES, {
     phrases: [['En öl, tack', 'Vieną alaus, prašau'], ['Skål', 'Į sveikatą'], ['Tack', 'Ačiū'], ['Heja Sirius!', 'Pirmyn, Sirius!']],
     pack: ['Pass eller nationellt id-kort', 'Bolt-appen', 'Regnjacka', 'Mynt till bussen'],
     stories: ['piloterna', 'rangers-kaunas']
-  },
-  batumi: {
-    city: 'Batumi', club: 'maccabi-tel-aviv', land: 'Georgien', sky: ['#c8e8ea', '#4fa9b8'], ink: '#16303f', mid: '#2b6f86',
-    lead: 'Svarta havet, ostfylld brödbåt och en bortamatch där hemmalaget också är borta.',
-    first: 'Maccabi Tel Aviv går direkt in i kvalomgång 2, precis som vi. Sommaren 2026 spelade de sina hemmamatcher i Batumi. Var det blir 2027 är inte bestämt, så boka inget förrän Uefa har bekräftat arenan.',
-    route: [
-      ARN,
-      ['Flyg till Batumi (BUS), Kutaisi (KUT) eller Tbilisi (TBS)', 'Ingen direktlinje från Arlanda i linjelistan från december 2026. Byt till exempel i Istanbul, som har direktflyg till Batumi.', 't004 t057'],
-      ['Tåg till Batumi', 'Från Kutaisis flygplats 1,5 timme, 31 lari. Från Tbilisi ungefär fyra timmar, från 35 lari.', 'wku wlt'],
-      ['Från Batumis flygplats', 'Buss 9 eller 10, 20–30 minuter för 70 tetri. Bolt kostar runt 12 lari.', 'wla2'],
-      ['Gå till arenan', 'Den ligger ungefär en kilometer väster om centrum.', 'wvu'],
-      ['Bortasektionen', 'Ingen uppgift hittad. En match 2026 spelades helt utan publik.', 'smo']
-    ],
-    pick: ['Sami Ludi', 'Namnet betyder tre öl. Avslappnad bar med georgisk hantverksöl.', 'wlb'],
-    pubs: [
-      ['Sami Ludi', 'Batumi', 'Avslappnad ölbar.', 'stan craft', '', 'wlb'],
-      ['Khinkali Ludi', 'Bakom Batumi Plaza', 'Sex bord, dumplings och öl.', 'stan mat billigt', '', 'wlb'],
-      ['ChaCha Time', 'Batumi', 'Chacha, georgisk druvsprit, och hantverksöl.', 'stan craft', '', 'wlb'],
-      ['Radio Cafe', 'Batumi', 'Tjeckisk öl och mat från flera kök.', 'stan mat', '', 'wlb'],
-      ['Datvebi Bar', 'Batumi', 'Enkel bar.', 'stan', 'från 8 lari', 'wvu'],
-      ['Kartuli', 'Hotellbar på 37:e våningen, Nya boulevarden', 'Hantverksöl med solnedgång över Svarta havet.', 'stan craft', '', 'wlb']
-    ],
-    match: [
-      ['Kontrollera att publik släpps in', 'Maccabi mötte Sheriff här 30 juli 2026 inför 1 012 åskådare. Nästa match spelades bakom stängda dörrar.', 'e11 smo'],
-      ['Modern arena', 'Batumi Arena öppnade 2020 och tar 20 035. Fram till hösten 2026 hette den Adjarabet Arena.', 'wba']
-    ],
-    food: [
-      ['Khachapuri adjaruli', 'Laguna och Retro', 'Bröd format som en båt, fyllt med ost, smör och äggula. Uppfanns här. Vegetariskt.', 'wlb'],
-      ['BatuMarani', 'Batumi', 'Adjariska rätter. Borano, stekt ost i smör, och malakhto, bönor med valnöt.', 'wlb'],
-      ['Khinkali', 'Khinkali Ludi', 'Dumplings med kött, runt 75 tetri styck.', 'wlb']
-    ],
-    see: [
-      ['Strandboulevarden', 'Sju kilometer längs havet. Hyr cykel för 5–8 lari i timmen.', 'wlb'],
-      ['Botaniska trädgården', 'Från 1912, på en klippa över havet. 20 lari.', 'wvu'],
-      ['Ali och Nino', 'Två figurer vid stranden som rör sig igenom varandra. Börjar klockan 19 varje dag.', 't058']
-    ],
-    warn: [
-      ['Försäkring krävs', 'Alla besökare måste ha rese- och olycksfallsförsäkring på minst 30 000 lari. Ta med intyg.', 'fco'],
-      ['Kontrollera UD', 'Läs reserådet för Georgien nära avresan. Abchazien och Sydossetien avråds helt.', 'fco'],
-      ['Ficktjuvar', 'Vanligast på strandboulevarden.', 'wvu']
-    ],
-    prices: [['Stadsbuss', '0,70 lari'], ['Bolt från flygplatsen', 'ca 12 lari'], ['Tåg från Tbilisi', '35 lari'], ['Tåg från Kutaisi', '31 lari']], pricesS: 'wla2 wlt wku',
-    phrases: [['En öl, tack', 'Erti ludi, tu sheidzleba'], ['Skål', 'Gaumarjos'], ['Tack', 'Madloba'], ['Heja Sirius!', 'Tsin, Sirius!']],
-    pack: ['Pass', 'Försäkringsintyg på engelska', 'Badkläder', 'Bolt-appen'],
-    stories: ['kvaratskhelia', 'hangarna']
   },
   linz: {
     city: 'Linz', club: 'lask', land: 'Österrike', sky: ['#dbe6ee', '#92afc4'], ink: '#1c2329', mid: '#4b5c69',
@@ -635,11 +582,9 @@ Object.assign(STORIES, {
   'celtic-gib': ['Brendan Rodgers första kväll', '2016', ['gibraltar', 'glasgow'], 'Juli 2016, Champions Leagues andra kvalomgång. Celtic kom till Gibraltar för den nya tränarens första tävlingsmatch.|Lincoln Red Imps vann med 1–0 inför 1 632 åskådare. Celtic vann returen med 3–0, men förlusten går inte att tvätta bort.|Elva år tidigare hade Celtic fått fem i samma omgång.', 'wli2 lep', ['fem-noll', 'mjallby-gib']],
   'mjallby-gib': ['Mjällby visade vägen', '2026', ['gibraltar'], 'Sommaren 2026 var Mjällby svenska mästare och gick in i Champions Leagues andra kvalomgång. Lotten gav Lincoln Red Imps.|Det blev 3–0 hemma och 0–0 borta.|Mjällby gick in på precis samma ställe som vi gör 2027.', 'wli2', ['celtic-gib', 'malmo']],
   'tre-sekunder': ['Tre sekunder i Tallinn', '1996', ['tallinn'], 'Den 9 oktober 1996 skulle Estland möta Skottland i VM-kvalet. Lagen var oense om strålkastarna och avspark flyttades fram. Estland kom inte.|Skottland gjorde avspark mot ingen alls. Efter tre sekunder blåste domaren av.|Matchen spelades om i Monaco och slutade 0–0. De skotska fansen sjöng att det bara fanns ett lag i Tallinn.', 'wot', ['maksimir', 'supercupen']],
-  supercupen: ['Madridderby i Tallinn', '2018', ['tallinn'], 'I augusti 2018 spelades Uefas supercup på Lilleküla. Atlético slog Real Madrid med 4–2 efter förlängning inför 12 424 åskådare.|Det är fortfarande publikrekord på arenan där Levadia spelar sina hemmamatcher.', 'wlk', ['tre-sekunder', 'kvaratskhelia']],
+  supercupen: ['Madridderby i Tallinn', '2018', ['tallinn'], 'I augusti 2018 spelades Uefas supercup på Lilleküla. Atlético slog Real Madrid med 4–2 efter förlängning inför 12 424 åskådare.|Det är fortfarande publikrekord på arenan där Levadia spelar sina hemmamatcher.', 'wlk', ['tre-sekunder', 'rangers-kaunas']],
   piloterna: ['Piloterna som nästan kom hem', '1933', ['kaunas'], 'Steponas Darius och Stasys Girėnas flög från New York mot Kaunas utan att mellanlanda. De klarade Atlanten men störtade nära slutet av resan.|Arenan i Kaunas bär deras namn.', 'wds', ['linjemannen', 'rangers-kaunas']],
   'rangers-kaunas': ['Kvällen Rangers åkte ut', '2008', ['kaunas', 'glasgow'], 'Augusti 2008. Rangers hade spelat final i Uefacupen tre månader tidigare och skulle bara förbi FBK Kaunas.|Det blev 0–0 i Glasgow och 2–1 i Kaunas. Rangers var utslagna ur Champions League före hösten.|FBK Kaunas finns inte kvar på den nivån. Arenan gör det.', 'wds', ['celtic-gib', 'piloterna']],
-  kvaratskhelia: ['Kvällen Sverige föll i Batumi', '2021', ['batumi'], 'Den 11 november 2021 kom Sverige till Batumi för att i praktiken säkra en VM-plats. Georgien hade nästan inget att spela för.|En tjugoåring vid namn Chvitja Kvaratschelia gjorde två mål efter paus. 2–0.|Sverige missade VM. Kvaratschelia vann Champions League några år senare.', 'wba', ['dusseldorf', 'mjallby-gib']],
-  hangarna: ['Hemma på bortaplan', '2023–', ['batumi'], 'Sedan hösten 2023 har israeliska lag spelat sina europeiska hemmamatcher i andra länder. Maccabi Tel Aviv har varit i bland annat serbiska Bačka Topola och georgiska Batumi.|När de slog Sheriff i juli 2026 satt 1 012 personer på en arena för tjugotusen.|De är inte de första. Qarabağ och ukrainska Sjachtar har levt likadant i åratal.', 'e11 wba', ['exil', 'hemlosa']],
   linz65: ['Mästarna som inte kom från Wien', '1965', ['linz'], 'I över femtio år vann bara lag från Wien den österrikiska ligan. 1965 åkte LASK till huvudstaden för att spela mot First Vienna.|De vann med 2–0 och blev de första mästarna från en annan stad.', 'wlz lls', ['decius', 'schalke']],
   'lask-celtic': ['Från 0–3 till Champions League', '2026', ['linz', 'glasgow'], 'Playoff till Champions League 2026. LASK låg under med 3–0 mot Celtic efter första matchen.|I returen vann de med 5–1. Det var första gången klubben nådde Champions League.|Vårt tredje möte kan bli precis en sådan kväll.', 'wlz', ['noll-tre', 'fem-noll']],
   oster: ['Öster mötte Linz', '1984', ['linz'], 'Hösten 1984 kom LASK till Värendsvallen i Växjö i Uefacupens första omgång och vann med 1–0. De vann även returen, och Öster var ute.|Svenska lag har alltså en liten räkning att göra upp i Linz.', 'wlz', ['atvidaberg', 'linz65']],
