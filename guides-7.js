@@ -35,8 +35,6 @@ Object.assign(SOURCES, {
   mdsa: ['Wikipedia: Sheriff-arenan', 'https://en.wikipedia.org/wiki/Sheriff_Stadium', '30 aug 2026'],
   mdud: ['Sveriges ambassad: Moldavien', 'https://www.swedenabroad.se/sv/om-utlandet-f%C3%B6r-svenska-medborgare/moldavien/reseinformation/ambassadens-reseinformation/', 'via sökresultat dec 2026'],
   mdgo: ['GOV.UK: Moldavien', 'https://www.gov.uk/foreign-travel-advice/moldova', LAST],
-  mdue: ['Uefa: Sheriff–Anderlecht flyttad', 'https://www.uefa.com/uefaconferenceleague/news/029c-1e6de2192010-70724fc7d30c-1000--venue-change-fc-sheriff-tiraspol-vs-rsc-anderlecht', 'via sökresultat dec 2026'],
-  mdut: ['Uefa: Sheriff–Utrecht flyttad', 'https://www.uefa.com/uefaeuropaleague/news/029b-1e437916d0ef-5c5db28cba5e-1000--venue-change-fc-sheriff-tiraspol-vs-fc-utrecht', 'via sökresultat dec 2026'],
   mdta: ['Spotted by Locals: Taproom 27', 'https://www.spottedbylocals.com/chisinau/taproom-27', 'jun 2025, via sökresultat'],
   mdun: ['Unusual Traveler: Chișinău', 'https://www.unusualtraveler.com/?p=23619', 'via sökresultat dec 2026'],
   mdli: ['Table Journey: Taproom by Litra', 'https://tablejourney.com/moldova/chisinau/bars/taproom-by-litra/', 'via sökresultat dec 2026'],
@@ -247,49 +245,6 @@ Object.assign(GUIDES, {
     phrases: LUX, pack: [IDK, 'Regnjacka', 'Bekväma skor'],
     stories: ['differdange-psg', 'gratis-buss']
   },
-  tiraspol: {
-    city: 'Tiraspol', base: 'Chișinău', club: 'sheriff', land: 'Moldavien', sky: ['#efe3d6', '#c7b3a6'], ink: '#2f2b38', mid: '#8a4a48',
-    lead: 'UD avråder från icke nödvändiga resor till Transnistrien. Vi tipsar därför bara om Chișinău, där matchen kan spelas.',
-    first: 'Börjar troligen i första kvalomgången. Går de vidare blir motståndet klart först strax före första matchen. Boka inget förrän Uefa har bekräftat arenan. Spelas matchen i Tiraspol är vårt råd att se den hemifrån.',
-    route: [
-      TRANS,
-      ARN,
-      ['Flyg till Chișinău (RMO)', 'Ingen direktlinje från Arlanda i linjelistan från december 2026. SkyUp flyger från Skavsta, och från Köpenhamn finns direktlinjer.', 't004 t117'],
-      ['Trolleybuss 30 till centrum', 'Från dörren till ankomsthallen. 6 lei.', 'mdwv'],
-      ['Om matchen spelas i Chișinău', 'Zimbru-stadion ligger på Dacia 45, ungefär två kilometer söder om centrum.', 'mdst mdwv'],
-      NOAWAY
-    ],
-    pick: ['Taproom 27', 'Moldavisk hantverksöl i Chișinău. Ingen industriöl.', 'mdta'],
-    pubs: [
-      ['Taproom 27', 'Vasile Alecsandri 117/1, Chișinău', 'Bara moldavisk hantverksöl.', 'stan craft', '', 'mdta mdun'],
-      ['Smokehouse', 'Bredvid Taproom 27, Chișinău', 'Över tjugo kranar och frågesport på tisdagar.', 'stan craft mat', '', 'mdsm'],
-      ['Litra Taproom', 'Șoseaua Muncești 77, Chișinău', 'Bryggeriets egen bar.', 'stan craft', '', 'mdli mdun']
-    ],
-    match: [
-      ['Uefa har flyttat matcherna', '2022 förbjöds Europamatcher i Transnistrien, och Sheriff spelade hemma i Chișinău. Senare har enstaka matcher flyttats dit eller till Nisporeni.', 'mdsa mdue mdut'],
-      ['Vänta på beslutet', 'Var kvalet 2027 spelas är inte klart. Följ Uefa och UD.', 'mdud'],
-      NOTICK
-    ],
-    food: [
-      ['Star Kebab', 'Ismail 84, Chișinău', 'Kebab och falafel för 30–40 lei.', 'mdwv'],
-      ['Foișor', 'Columna 102, Chișinău', 'Billiga blinier och soppa.', 'mdwv'],
-      ['Centralmarknaden', 'Chișinău', 'Langos med kål, potatis eller ost.', 'mdwv']
-    ],
-    see: [
-      ['Stefan den stores park', 'Chișinăus gröna mitt.', 'mdwv'],
-      ['Botaniska trädgården', '10 lei.', 'mdwv'],
-      ['Vinkällarna i Cricova', 'Runt 120 kilometer vägar under jord, hälften används till vin. Ligger 15 kilometer norr om Chișinău. Kolla om du behöver boka.', 't118']
-    ],
-    warn: [
-      TRANS,
-      ['Hyrbil', 'Hyrbilar får inte köras in i Transnistrien utan skriftligt tillstånd.', 'mdwv'],
-      ['Folksamlingar', 'Ambassaden råder till försiktighet vid demonstrationer i Chișinău.', 'mdud']
-    ],
-    prices: [['Buss i Chișinău', '6 lei'], ['Taxi från flygplatsen', 'från 100 lei']], pricesS: 'mdwv',
-    phrases: [['En öl, tack', 'O bere, vă rog'], ['Skål', 'Noroc'], ['Tack', 'Mulțumesc'], ['Heja Sirius!', 'Hai, Sirius!']],
-    pack: ['Pass', 'Reseförsäkring som gäller i Moldavien', 'Kopia på passet'],
-    stories: ['bernabeu', 'aik-sheriff']
-  },
   chisinau: {
     city: 'Chișinău', club: 'zimbru', land: 'Moldavien', sky: ['#fbe6c8', '#c9a9b8'], ink: '#2d2740', mid: '#6f4a78',
     lead: 'Grön huvudstad med billig hantverksöl och vin i milslånga tunnlar.',
@@ -330,7 +285,7 @@ Object.assign(GUIDES, {
     prices: [['Buss och trolleybuss', '6 lei'], ['Taxi i stan', 'ca 50 lei'], ['Kebab eller falafel', '30–40 lei']], pricesS: 'mdwv',
     phrases: [['En öl, tack', 'O bere, vă rog'], ['Skål', 'Noroc'], ['Tack', 'Mulțumesc'], ['Heja Sirius!', 'Hai, Sirius!']],
     pack: ['Pass', 'Ficklampa', 'Kopia på passet'],
-    stories: ['zimbru-goteborg', 'zimbru-fem']
+    stories: ['zimbru-goteborg', 'zimbru-fem', 'bernabeu', 'aik-sheriff']
   },
   hincesti: {
     city: 'Hîncești', base: 'Chișinău', club: 'petrocub', land: 'Moldavien', sky: ['#fdeacb', '#b9c29a'], ink: '#2f3330', mid: '#8a6a3c',
@@ -647,8 +602,8 @@ Object.assign(STORIES, {
   'kalmar-debrecen': ['Bortamålet på Fredriksskans', '2009', ['debrecen'], 'Den 15 juli 2009 vann Debrecen hemma mot Kalmar FF med 2–0, med två sena mål.|En vecka senare på Fredriksskans vann Kalmar med 3–1. Rasmus Elm gjorde två på straff.|3–3 totalt, men Debrecen hade gjort mål borta. De fortsatte hela vägen till Champions Leagues gruppspel.', 'kv09 decl', ['fem-fem', 'zimbru-goteborg']],
   'fem-fem': ['Tio mål på premiären', '2014', ['debrecen'], 'Den 1 maj 2014 öppnade Debrecens nya arena i parken. Motståndet var Ungerns landslag.|Det slutade 5–5.|Nio dagar senare spelades den första ligamatchen. Debrecen slog Újpest med 3–1.', 'dest', ['kalmar-debrecen']],
   'differdange-psg': ['Ut, in igen och PSG', '2011', ['differdange'], 'Sommaren 2011 åkte Differdange ut mot grekiska Volos efter 0–3 två gånger.|Sedan stängde Uefa av Volos, och Differdange fick platsen. I playoff väntade Paris Saint-Germain.|Det blev 0–4 hemma och 0–2 i Paris. I dag är klubben en av landets bästa, med ligaguld 2024 och 2025.', 'dicl', ['gratis-buss', 'strassen-partizan']],
-  bernabeu: ['Kvällen på Bernabéu', '2021', ['tiraspol'], 'Hösten 2021 spelade Sheriff i Champions League för första gången. De började med att slå Sjachtar Donetsk med 2–0.|Den 28 september åkte de till Real Madrid. I 89:e minuten sköt Sébastien Thill in 2–1.|Ett halvår senare började Rysslands storskaliga krig i Ukraina, och Uefa stoppade matcher i Transnistrien.', 'mdsh mdsa', ['aik-sheriff', 'benfica61']],
-  'aik-sheriff': ['AIK och Elfsborg på besök', '2019–2024', ['tiraspol'], 'I augusti 2019 mötte AIK Sheriff i kvalet till Europa League. AIK vann med 2–1 borta och spelade 1–1 hemma.|Fem år senare var det Elfsborgs tur. De vann båda matcherna, 1–0 och 2–0.|Svenska lag har alltså gått vidare båda gångerna.', 'mdsh', ['bernabeu', 'aik-shkendija']],
+  bernabeu: ['Kvällen på Bernabéu', '2021', ['chisinau'], 'Hösten 2021 spelade Sheriff i Champions League för första gången. De började med att slå Sjachtar Donetsk med 2–0.|Den 28 september åkte de till Real Madrid. I 89:e minuten sköt Sébastien Thill in 2–1.|Ett halvår senare började Rysslands storskaliga krig i Ukraina, och Uefa stoppade matcher i Transnistrien.', 'mdsh mdsa', ['aik-sheriff', 'benfica61']],
+  'aik-sheriff': ['AIK och Elfsborg på besök', '2019–2024', ['chisinau'], 'I augusti 2019 mötte AIK Sheriff i kvalet till Europa League. AIK vann med 2–1 borta och spelade 1–1 hemma.|Fem år senare var det Elfsborgs tur. De vann båda matcherna, 1–0 och 2–0.|Svenska lag har alltså gått vidare båda gångerna.', 'mdsh', ['bernabeu', 'aik-shkendija']],
   'zimbru-goteborg': ['Blåvitt åkte ut', '2002', ['chisinau', 'hincesti'], 'I augusti 2002 lottades IFK Göteborg mot Zimbru i kvalet till Uefacupen.|Zimbru vann den ena matchen med 3–1. Den andra slutade 2–2.|Sammanlagt 5–3 till moldaverna.', 'mdzi', ['zimbru-fem', 'kalmar-debrecen']],
   'zimbru-fem': ['Fem raka från starten', '1992–1996', ['chisinau'], 'När Moldavien fick en egen liga 1992 vann Zimbru den. Och året efter. Och tre gånger till.|Sedan kom Sheriff och tog över.|2012 var Zimbru nära en ny skräll. Young Boys behövde straffar för att gå vidare.', 'mdzi', ['zimbru-goteborg', 'bernabeu']],
   'petrocub-guld': ['Fyra ett på guldmatchen', '2024', ['hincesti'], 'Den 18 maj 2024 slog Petrocub Zimbru med 4–1. Det räckte till klubbens första ligaguld.|Samma sommar slog de ut The New Saints och nådde Conference Leagues ligafas.|2026 var de mästare igen.', 'mdpe', ['tns-svenskar', 'zimbru-fem']],
