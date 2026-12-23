@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://europaspel2027.se/sitemap.xml
