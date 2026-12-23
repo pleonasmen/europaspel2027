@@ -70,7 +70,7 @@ header .brand svg{width:22px;height:22px}
 .chead .t{position:relative;width:100%;padding:120px max(5vw,18px) 26px;background:linear-gradient(transparent,var(--pi) 70%)}
 .chead h1{font-size:clamp(52px,11vw,132px);letter-spacing:-.035em}.chead p{font-size:clamp(18px,2vw,22px)}
 .facts{background:var(--pi);color:#fff}.facts dl{display:grid;grid-template-columns:repeat(6,minmax(0,auto));gap:18px;margin:0;padding:22px max(5vw,18px)}
-.facts .kir{position:relative;padding-left:38px;min-height:84px;grid-column:1/-1;border-top:1px solid #ffffff2e;padding-top:16px}.facts .kir svg{position:absolute;left:0;top:16px;width:20px;height:68px}.facts .kir small{display:block;font-size:16px;font-weight:400;line-height:1.4;margin-top:4px}
+.facts .kir{position:relative;padding-left:38px;min-height:84px;grid-column:1/-1;border-top:1px solid #ffffff2e;padding-top:16px}.facts .kir svg{position:absolute;left:0;top:16px;width:20px;height:68px}.facts .kir a{color:#fff;display:inline-block;padding:4px 0}.facts .kir small{display:block;font-size:16px;font-weight:400;line-height:1.4;margin-top:4px}
 .facts dt{font-size:14px;opacity:.85}.facts dd{margin:0;font-size:clamp(20px,2.3vw,28px);font-weight:700;line-height:1.15}
 .tabs{display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
 .tabs button{flex:none;min-height:52px;padding:0 12px;border:0;background:none;font-weight:700}

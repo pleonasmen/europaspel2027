@@ -1,5 +1,5 @@
 // The local stand-in for Caprice Kir (sweet, sparkling, blackcurrant), for every town. Key: guide, or club id where there is no guide.
-// [name, note, source]. An empty source means general knowledge that nobody has checked yet.
+// [name, note, source]. An empty source means that only KIRWIKI, below, has a link.
 const KIRSRC = {
   sb: ['Systembolaget: Caprice Kir', 'https://www.systembolaget.se/produkt/vin/caprice-kir-296641/'],
   rib: ['Slovak Spectator: vinbärsvinet från Devín', 'https://spectator.sme.sk/c/20210474/devins-currant-wine-is-back.html'],
@@ -77,3 +77,44 @@ for (const [keys, ...v] of [
   ['copenhagen midtjylland', 'Kirsebærvin', 'Danskt körsbärsvin.', ''],
   ['bodo-glimt', 'Solbærtoddy', 'Varm svartvinbärsdryck, alkoholfri. Bubblet får stå bredvid.', '']
 ]) for (const k of keys.split(' ')) KIR[k] = v;
+// Wikipedia page about the drink, or about its maker or main ingredient. Key as in KIR: [Swedish label, language, page].
+const KIRWIKI = {};
+for (const [keys, ...v] of [
+  ['bratislava zilina dunajska polissya edinburgh tallinn zagreb mostar banjaluka', 'fruktvin', 'en', 'Fruit_wine'],
+  ['riga', 'Riga Black Balsam', 'en', 'Riga_Black_Balsam'],
+  ['kaunas', 'Anykščių vynas, som gör Voruta', 'lt', 'Anykščių_vynas'],
+  ['strassen differdange bern', 'crème de cassis', 'sv', 'Crème_de_cassis'],
+  ['valletta marsaxlokk', 'kaktusfikon', 'en', 'Opuntia'],
+  ['sanmarino', 'vin från San Marino', 'en', 'Sammarinese_wine'],
+  ['bukarest craiova', 'Angelli', 'en', 'Angelli_Spumante_%26_Aperitive'],
+  ['reykjavik', 'kråkbär', 'sv', 'Kråkbär'],
+  ['budapest gyor debrecen ml-vitebsk', 'Törley', 'en', 'Törley'],
+  ['belgrad', 'bermet', 'en', 'Bermet'],
+  ['glasgow belfast coleraine larne', 'Buckfast', 'en', 'Buckfast_Tonic_Wine'],
+  ['ljubljana celje koper maribor', 'slovenskt vin', 'en', 'Slovenian_wine'],
+  ['chisinau hincesti tiraspol', 'Cricova', 'en', 'Cricova_(winery)'],
+  ['baku jerevan', 'granatäppelvin', 'en', 'Fruit_wine#Pomegranate_wine'],
+  ['tbilisi batumi', 'georgiskt vin', 'en', 'Georgian_wine'],
+  ['skopje struga tetovo', 'druvan temjanika', 'en', 'Tamjanika'],
+  ['sjymkent', 'kazakiskt vin', 'en', 'Kazakh_wine'],
+  ['runavik', 'rabarber', 'sv', 'Rabarber'],
+  ['podgorica tuzi ulcinj barmne', 'Plantaže', 'en', 'Plantaže'],
+  ['durres rrogozhine', 'albanskt vin', 'en', 'Albanian_wine'],
+  ['sofia razgrad', 'bulgariskt vin', 'en', 'Bulgarian_wine'],
+  ['turku', 'lonkero', 'en', 'Lonkero'],
+  ['split', 'prošek', 'en', 'Prošek'],
+  ['gibraltar', 'tinto de verano', 'en', 'Tinto_de_verano'],
+  ['larnaca nicosia limassol paphos', 'commandaria', 'en', 'Commandaria'],
+  ['wien', 'kaiserspritzer', 'de', 'Weinschorle'],
+  ['salzburg linz', 'Hugo', 'en', 'Hugo_(cocktail)'],
+  ['lugano', 'merlot', 'en', 'Merlot'],
+  ['andorra', 'ratafia', 'ca', 'Ratafia'],
+  ['dublin', 'svarta vinbär', 'en', 'Blackcurrant'],
+  ['oswestry shakhtar', 'snakebite', 'sv', 'Snakebite'],
+  ['pristina gjilan malisheva', 'Rahovec', 'en', 'Rahovec'],
+  ['hapoel-beer-sheva maccabi-haifa', 'koschervin', 'en', 'Kosher_wine'],
+  ['olympiacos panathinaikos aek', 'mavrodaphne', 'en', 'Mavrodafni'],
+  ['lech legia gornik dynamo-kyiv', 'nalewka, polsk hemgjord likör', 'en', 'Nalewka'],
+  ['copenhagen midtjylland', 'kirsebærvin', 'da', 'Kirsebærvin'],
+  ['bodo-glimt', 'toddy', 'no', 'Toddy']
+]) for (const k of keys.split(' ')) KIRWIKI[k] = ['Wikipedia: ' + v[0], `https://${v[1]}.wikipedia.org/wiki/${v[2]}`];
