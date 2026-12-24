@@ -26,7 +26,7 @@ const PIN = { dublin: ' l tight', belgrad: ' d', sjymkent: ' l' };
 // Status tags: one for the title race, plus one for the current league leader.
 const SRC = 'Titelchanserna bygger på spelbolagens odds i åtta ligor (Skottland, Österrike, Grekland, Polen, Danmark, Schweiz, Bulgarien och Wales). I övriga är de vår egen beräkning utifrån tabellerna, justerad efter hur oddsen ser ut. Allt är från december 2026.';
 const TAG = { qualified: 'Klar mästare', favourite: 'Titelfavorit', contender: 'Titelkandidat', outsider: 'Outsider' };
-const tagName = c => c.champion === false ? 'Klar för kvalet' : TAG[c.odds];
+const tagName = c => c.champion === false ? 'Trolig kvalplats' : TAG[c.odds];
 const tags = c => `<span class="tag t-${c.odds}">${tagName(c)}</span>${c.leads ? `<span class="tag t-leads">${c.leads === 'autumn' ? 'Vann höstserien' : 'Leder ligan'}</span>` : ''}`;
 const proc = p => p >= .95 ? Math.round(p) + ' %' : p >= .1 ? p.toFixed(1).replace('.', ',') + ' %' : '< 0,1 %';
 let tagF = 'alla', trail = [], seed = 0, leg = '1', rare = false;
@@ -170,7 +170,7 @@ function leagues() {
   return G.map(([t, f], i) => {
     const r = DATA.leagues.filter(f).sort((a, b) => key(a) < key(b) ? -1 : 1);
     return `<details class="lgd"${i && innerWidth < 600 ? '' : ' open'}><summary><h3>${t} <span>${r.length} ${r.length === 1 ? 'liga' : 'ligor'}</span></h3></summary><ul class="lg">${r.map(l => {
-      const c = byId[l.club], what = !l.done ? (c?.leads === 'autumn' ? 'Vann höstserien' : 'Leder') : c.champion === false ? 'Klar för kvalet' : 'Mästare';
+      const c = byId[l.club], what = !l.done ? (c?.leads === 'autumn' ? 'Vann höstserien' : 'Leder') : c.champion === false ? 'Tvåa, får troligen kvalplatsen' : 'Mästare';
       return `<li><time${l.end ? ` datetime="${l.end}"` : ''}>${!l.end ? 'Okänt' : l.end.length > 7 ? dag(l.end) : 'Maj'}</time><div><b>${esc(SV[l.assoc])}</b> <a class="ln" href="${esc(l.src)}">${esc(l.name)}</a><p>${what}: ${c ? `<a href="${href(c)}">${esc(l.clubName)}</a>` : esc(l.clubName)}</p></div><em>${l.entry === 'PO' ? 'Playoff' : proc(l.chance)}</em></li>`;
     }).join('')}</ul></details>`;
   }).join('');
@@ -224,6 +224,7 @@ function kallor() {
     ['Kir-substitut', 'Våra egna förslag på vad som ersätter Caprice Kir, ett ganska sött bubbel med svarta vinbär. Wikipedia-länkarna handlar om drycken, tillverkaren eller råvaran. Kupinovo vino, cüpli med cassis, merlot med gazosa och Guinness and black är allmän kunskap som vi inte har hittat någon källa till.', [...new Map([...Object.values(KIRSRC), ...Object.values(KIRWIKI)].map(x => [x[1], x])).values()].map(x => A(...x))],
     ['Kartan', 'Kust och gränser, fria att använda.', [A('Natural Earth', 'https://www.naturalearthdata.com/')]]
   ];
+  const ENDSRC = { Finland: 'https://www.bbc.com/sport/football/finnish-veikkausliiga/scores-fixtures/2026-11', Wales: 'https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-season-dates-confirmed/', Romania: 'https://evz.ro/superliga-2026-2027-va-incepe-pe-11-iulie-in-timpul-campionatului-mondial-de-fotbal.html', Slovakia: 'https://www.teraz.sk/futbal/nova-sezona-nike-ligy-odstartuje-v-z/969283-clanok.html', Montenegro: 'https://fscg.me/takmicenja/meridianbet-1-cfl/' };   // last round, where Wikipedia is wrong or silent
   const TABLE = { Malta: W + '2026–27_Maltese_Premier_League', Andorra: 'https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Andorra_2026-27', 'San Marino': 'https://it.wikipedia.org/wiki/Campionato_Sammarinese_2026-2027' };   // table and end date come from different pages
   const lent = {}; clubs.forEach(c => { const b = c.city.beerSek; if (b && b.from.split(' – ')[0] !== town(c)) (lent[b.from.split(' – ')[0].replace(', snitt', ' (snitt för landet)')] ??= new Set()).add(town(c)); });
   const names = s => [...new Set([...s].flatMap(x => x.split('/')))].sort(sv).join(', ');
@@ -245,7 +246,7 @@ function kallor() {
   <section class="band tint"><div class="in"><h2>Lånade ölpriser</h2><p class="lede">Alla orter finns inte hos Numbeo. Då använder vi en stad i närheten eller snittet för landet.</p><table class="mini" style="max-width:720px"><tbody>${Object.entries(lent).sort((a, b) => sv(a[0], b[0])).map(([f, s]) => `<tr><td>${esc(names(s))}</td><td>${esc(f)}</td></tr>`).join('')}<tr><td>${esc(none)}</td><td>Pris saknas</td></tr></tbody></table></div></section>
   <section class="band"><div class="in"><h2>Guiderna och historierna</h2><p class="lede">${seenUrl.size} sidor ligger bakom stadsguiderna och spåren. Datumet visar när sidan senast uppdaterades eller när vi läste den. »Via sökresultat« betyder att vi bara har sett en sammanfattning, inte läst hela sidan.</p>
   ${Object.entries(G).map(([t, l]) => fold(t, l.length + ' sidor', about[t], l.sort((a, b) => sv(a[0], b[0])).map(s => `<li>${A(site[host(s[1])] ? s[0].replace(/^\w+: /, '').replace(/^./, x => x.toUpperCase()) : s[0], s[1])} (${esc(s[2])})</li>`))).join('')}
-  ${fold('Ligorna', DATA.leagues.length + ' ligor', 'Sidorna vi har använt för tabeller och slutdatum, hämtade 23 december 2026.', [...DATA.leagues].sort((a, b) => sv(SV[a.assoc], SV[b.assoc])).map(l => `<li>${A(`${SV[l.assoc]}, ${l.name}`, l.src)}${TABLE[l.assoc] ? ` och ${A('tabellen', TABLE[l.assoc])}` : ''}</li>`))}</div></section>`;
+  ${fold('Ligorna', DATA.leagues.length + ' ligor', 'Sidorna vi har använt för tabeller och slutdatum, hämtade 23 december 2026.', [...DATA.leagues].sort((a, b) => sv(SV[a.assoc], SV[b.assoc])).map(l => `<li>${A(`${SV[l.assoc]}, ${l.name}`, l.src)}${TABLE[l.assoc] ? ` och ${A('tabellen', TABLE[l.assoc])}` : ''}${ENDSRC[l.assoc] ? ` och ${A('slutdatumet', ENDSRC[l.assoc])}` : ''}</li>`))}</div></section>`;
 }
 function klubbar() {
   app.innerHTML = `<section class="band"><div class="in"><h1>Klubbarna vi kan möta</h1><div class="picker" style="margin-top:24px"></div><h2 id="legh" aria-live="polite"></h2><p class="lede" id="legn"></p><div id="host"></div><div id="sok"><div class="tools"><input id="q" type="search" placeholder="Sök klubb, stad eller land" aria-label="Sök klubb, stad eller land"><select id="sort" aria-label="Sortera"><option value="p">Troligast först</option><option value="km">Närmast först</option><option value="far">Längst bort först</option><option value="beer">Billigast öl först</option><option value="fly">Billigast flyg först</option><option value="name">Namn</option></select></div><div class="chips" id="tagf" role="group" aria-label="Visa klubbar efter läge i ligan">${Object.entries(TAGF).map(([k, [t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === tagF}">${t}</button>`).join('')}</div><p class="src" style="margin:8px 0 14px">Titelfavorit: minst 50 % titelchans. Titelkandidat: 10–50 %. Outsider: under 10 %. ${SRC}</p><p id="cnt" class="cnt"></p><ul class="clubs" id="list"></ul><button type="button" class="btn ghost" id="rare" style="margin-top:18px" hidden></button><p class="src" style="margin-top:14px">Ölpriser: <a href="${SOURCES.nb[1]}">Numbeo</a>, december 2026. Flygpriser är grova uppskattningar.</p></div></div></section>`;
@@ -265,7 +266,7 @@ function drawn() {
   const p = c.chance, n0 = 100 / p, n = n0 < 30 ? Math.round(n0) : Math.round(n0 / 10) * 10, k = .8, pq = other ? Math.round(100 * c.coef ** k / (c.coef ** k + other.coef ** k)) : 0, land = SV[c.assoc];
   const rare = p >= 5 ? 'Ett av de troligaste utfallen.' : p >= 1 ? 'Fullt möjligt, men ingen favorit.' : 'Ett ovanligt utfall.';
   const how = [
-    c.champion === false ? `<b>${esc(c.name)}</b> är redan klar för kvalet från ${land}.` : c.status === 'qualified' ? `<b>${esc(c.name)}</b> är redan klar mästare i ${land}.` : `<b>Ligan i ${land} är inte avgjord.</b> I den här lottningen blev ${esc(c.name)} mästare. ${c.titleSrc === 'market' ? 'Enligt spelbolagens odds' : 'Enligt vår beräkning'} har de ${titleProc(c)} chans att vinna ligan.`,
+    c.champion === false ? `<b>${esc(c.name)}</b> kom tvåa i ${land} och får troligen kvalplatsen, eftersom mästarna är avstängda.` : c.status === 'qualified' ? `<b>${esc(c.name)}</b> är redan klar mästare i ${land}.` : `<b>Ligan i ${land} är inte avgjord.</b> I den här lottningen blev ${esc(c.name)} mästare. ${c.titleSrc === 'market' ? 'Enligt spelbolagens odds' : 'Enligt vår beräkning'} har de ${titleProc(c)} chans att vinna ligan.`,
     other ? `<b>Kvalomgång 1 är inte lottad än.</b> Här fick ${esc(c.name)} möta ${esc(other.name)} och gick vidare. Vi ger dem ca ${pq} % chans i ett sådant möte.` : `${esc(c.name)} går direkt in i kvalomgång 2, precis som Sirius.`,
     other ? `Sirius lottades mot vinnaren av det mötet.` : `Sirius lottades mot ${esc(c.name)}.`
   ];
