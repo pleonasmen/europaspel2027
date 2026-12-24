@@ -449,6 +449,12 @@ addEventListener(PATHS ? 'popstate' : 'hashchange', () => { oldLink(); if (!PATH
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]'), b = e.target.closest('[data-go]'), l = e.target.closest('[data-leg]');
   const k = a && !e.metaKey && !e.ctrlKey && !e.shiftKey && inner(a.getAttribute('href'));
+  // Links out of the site open a new tab. On phones that gets in the way of the Instagram and Maps apps, so those stay in the same one.
+  const out = a && new URL(a.getAttribute('href'), location.href);
+  if (out && out.origin !== location.origin) {
+    if (/instagram\.com$|google\.com$/.test(out.hostname) && matchMedia('(pointer:coarse)').matches) a.removeAttribute('target');
+    else { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+  }
   if (l) setLeg(l.dataset.leg);
   if (l?.dataset.show) go('klubbar');
   if (k && known(k)) { e.preventDefault(); if (k === at()) scrollTo({ top: 0, behavior: 'smooth' }); else go(k); }
