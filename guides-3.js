@@ -26,7 +26,7 @@ Object.assign(SOURCES, {
   wap: ['Wikipedia: Champions League-slutspelet 2012', 'https://en.wikipedia.org/wiki/2011%E2%80%9312_UEFA_Champions_League_knockout_phase', LAST],
   wvk: ['Wikivoyage: Kaunas', 'https://en.wikivoyage.org/wiki/Kaunas', LAST],
   wds: ['Wikipedia: Darius och Girėnas-stadion', 'https://en.wikipedia.org/wiki/Darius_and_Gir%C4%97nas_Stadium', LAST],
-  fco: ['GOV.UK: Georgien', 'https://www.gov.uk/foreign-travel-advice/georgia', '21 dec 2026'],
+  fco: ['GOV.UK: inresa i Georgien', 'https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements', '21 dec 2026'],
   lli: ['LiberoGuide: Linz', 'https://liberoguide.com/linz/', 'odaterad'],
   lls: ['LiberoGuide: LASK', 'https://liberoguide.com/lask/', 'odaterad'],
   jos: ['Josef Linz', 'https://www.josef.eu', LAST],
@@ -578,7 +578,7 @@ Object.assign(GUIDES, {
 Object.assign(STORIES, {
   'barca-larnaca': ['Barcelona utan mål', '1996', ['larnaca'], 'Hösten 1996 lottades AEK Larnaca mot Barcelona i Cupvinnarcupen, laget med Ronaldo, Figo och Luis Enrique.|Det blev 0–2 på Camp Nou. Och 0–0 i Larnaca.|Barcelona vann hela turneringen. På Cypern är det 0–0-matchen folk minns.', 'wal lal', ['ajax-riga', 'apoel']],
   telegrammet: ['Telegrammet som skapade en klubb', '1948', ['nicosia'], 'I maj 1948 skickade APOEL:s styrelse ett telegram som tog ställning mot kommunisterna i det grekiska inbördeskriget. Spelare som protesterade blev uteslutna.|Den 4 juni samlades de som lämnat och bildade Omonia. Namnet betyder enighet.|Sedan dess är derbyt i Nicosia också politik.', 'wom lom', ['apoel', 'forbjuden']],
-  apoel: ['En kvartsfinal från Nicosia', '2012', ['nicosia'], 'Våren 2012 slog APOEL ut Lyon på straffar efter 1–1 sammanlagt. Ett cypriotiskt lag var i kvartsfinal i Champions League.|Där väntade Real Madrid, och det tog slut med 2–8. Ingen i Nicosia skämdes.|Vägen dit började i juli, i kvalet. Samma kväll som vår kan göra.', 'wap', ['moti', 'telegrammet']],
+  apoel: ['En kvartsfinal från Nicosia', '2012', ['nicosia'], 'Våren 2012 slog APOEL ut Lyon på straffar efter 1–1 sammanlagt. Ett cypriotiskt lag var i kvartsfinal i Champions League.|Där väntade Real Madrid, och det tog slut med 2–8. Ingen i Nicosia skämdes.|Vägen dit började i juli, i kvalet. Precis som vår kan göra.', 'wap', ['moti', 'telegrammet']],
   'celtic-gib': ['Brendan Rodgers första kväll', '2016', ['gibraltar', 'glasgow'], 'Juli 2016, Champions Leagues andra kvalomgång. Celtic kom till Gibraltar för den nya tränarens första tävlingsmatch.|Lincoln Red Imps vann med 1–0 inför 1 632 åskådare. Celtic vann returen med 3–0, men förlusten går inte att tvätta bort.|Elva år tidigare hade Celtic fått fem i samma omgång.', 'wli2 lep', ['fem-noll', 'mjallby-gib']],
   'mjallby-gib': ['Mjällby visade vägen', '2026', ['gibraltar'], 'Sommaren 2026 var Mjällby svenska mästare och gick in i Champions Leagues andra kvalomgång. Lotten gav Lincoln Red Imps.|Det blev 3–0 hemma och 0–0 borta.|Mjällby gick in på precis samma ställe som vi gör 2027.', 'wli2', ['celtic-gib', 'malmo']],
   'tre-sekunder': ['Tre sekunder i Tallinn', '1996', ['tallinn'], 'Den 9 oktober 1996 skulle Estland möta Skottland i VM-kvalet. Lagen var oense om strålkastarna och avspark flyttades fram. Estland kom inte.|Skottland gjorde avspark mot ingen alls. Efter tre sekunder blåste domaren av.|Matchen spelades om i Monaco och slutade 0–0. De skotska fansen sjöng att det bara fanns ett lag i Tallinn.', 'wot', ['maksimir', 'supercupen']],

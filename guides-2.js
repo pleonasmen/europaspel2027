@@ -42,6 +42,8 @@ Object.assign(SOURCES, {
   wvb: ['Wikivoyage: Bern', 'https://en.wikivoyage.org/wiki/Bern', LAST],
   mlb: ['Libero: dagskort Bern', 'https://www.mylibero.ch/de/tickets/tageskarte-bern', LAST],
   wwk: ['Wikipedia: gamla Wankdorf', 'https://en.wikipedia.org/wiki/Wankdorf_Stadium', LAST],
+  wcat: ['CAT: avstängningen 2026–2027', 'https://www.cityairporttrain.com/en/info-service/main-line-closure', 'läst 24 dec 2026'],
+  wct: ['CAT: biljetter', 'https://www.cityairporttrain.com/en/tickets-offers/information-about-cat-tickets', 'läst 24 dec 2026'],
   lwi: ['LiberoGuide: Wien', 'https://liberoguide.com/vienna/', 'odaterad'],
   lrw: ['LiberoGuide: Rapid Wien', 'https://liberoguide.com/rapid-vienna/', 'odaterad'],
   via: ['Wiens flygplats', 'https://www.viennaairport.com/', 'notis 28 nov 2026'],
@@ -53,6 +55,8 @@ Object.assign(SOURCES, {
   lri: ['LiberoGuide: Riga', 'https://liberoguide.com/riga/', 'odaterad'],
   enr: ['Europe Nightlife: hantverksöl i Riga', 'https://europenightlife.com/latvia/riga/best-craft-beer-in-riga', '28 jun 2026, sponsrad'],
   ehr: ['Everybody Hates a Tourist: öl i Riga', 'https://everybodyhatesatourist.net/craft-beer-in-riga-latvia/', '4 mar 2024'],
+  miit: ['In Your Pocket: MiiT', 'https://www.inyourpocket.com/riga/miit_111651v', 'läst 24 dec 2026'],
+  rgv: ['Restaurant Guru: Veronika', 'https://de.restaurantguru.com/Veronika-Riga', 'läst 24 dec 2026'],
   wvg: ['Wikivoyage: Riga', 'https://en.wikivoyage.org/wiki/Riga', LAST],
   wrm: ['Wikipedia: Centralmarknaden i Riga', 'https://en.wikipedia.org/wiki/Riga_Central_Market', LAST],
   wrf: ['Wikipedia: RFS', 'https://en.wikipedia.org/wiki/FK_RFS', LAST],
@@ -195,7 +199,7 @@ Object.assign(GUIDES, {
       ['Biergarten Craiova', 'Strada Frații Buzești 18', 'Ölträdgård i gamla stan. Öppet från 14 på vardagar och 12 på helgen.', 'stan', '', 'zsb'],
       ['Curtea Berarilor', 'Strada Traian Demetrescu 12', 'Tanköl direkt från tappen.', 'stan mat', '', 'zsn'],
       ['ACSA', 'Strada Traian Demetrescu 2', 'Bar och pub på samma gata.', 'stan', '', 'zsn'],
-      ['Snobi English Pub', 'Strada Unirii 169', 'Engelsk pub på stans långa huvudgata.', 'stan', '', 'zsn'],
+      ['Snobi English Pub', 'Strada Unirii 169', 'Engelsk pub på stans långa huvudgata. Kolla att den har öppet.', 'stan', '', 'rgc'],
       ['Play Sports Bar', 'Strada Henry Ford 12', 'Sportbar och restaurang. 50–130 lei per person för mat och dryck.', 'tv mat', '', 'rgc'],
       ['The Temple Bar', 'Strada Brazda lui Novac 77B', 'Irländsk pub en bit från centrum.', 'mat', '', 'rgc'],
       ['Star Pub', 'Strada Panait Moșoiu 5', 'Vid Prefekturtorget. 40–120 lei per person.', 'stan mat', '', 'rgc'],
@@ -278,7 +282,7 @@ Object.assign(GUIDES, {
     route: [
       ARN,
       ['Flyg till Wien (VIE)', 'Direktflyg från Arlanda med Austrian och Ryanair, enligt linjelistan i december 2026.', 't004'],
-      ['Tåg in till stan', 'Vanliga tåget till Hauptbahnhof tog 15 minuter och kostade 4,30 euro enligt en odaterad uppgift. Snabbtåget CAT kostar 14,90.', 'lwi via'],
+      ['Tåg in till stan', 'Fjärrtågen till Hauptbahnhof går ungefär två gånger i timmen. Snabbtåget CAT är ersatt av buss till Wien Mitte till slutet av oktober 2027. Den går varje kvart och kostar 14,90 euro.', 'wcat wct'],
       ['Tunnelbana U4 till Hütteldorf', 'Gröna linjens ändstation. Ta utgången mot Keißlergasse, så ligger arenan strax till vänster.', 'lrw'],
       ['Bortasektionen', 'Sektor 6–7, i hörnet av norra läktaren.', 'lrw']
     ],
@@ -310,7 +314,7 @@ Object.assign(GUIDES, {
       ['Schönbrunn', 'Kejsarnas sommarslott med stor park. Slottet och parken är världsarv.', 't042']
     ],
     warn: [
-      ['Pendeltåget genom stan är avstängt', 'En del av sträckan vid Praterstern är stängd till slutet av oktober 2027. Kolla flygtåget innan du reser.', 'win via'],
+      ['Pendeltåget genom stan är avstängt', 'En del av sträckan vid Praterstern är stängd till slutet av oktober 2027. S7 från flygplatsen går bara till St. Marx.', 'wcat'],
       ['Ät inte i tunnelbanan', 'Det kostar 50 euro.', 'wli']
     ],
     prices: [['Enkelbiljett, digital', '3,00 €'], ['Enkelbiljett', '3,20 €'], ['24 timmar, digital', '9,70 €'], ['Nya priser', 'från 1 jan 2027']], pricesS: 'wvw wli',
@@ -347,8 +351,8 @@ Object.assign(GUIDES, {
     ],
     food: [
       ['Lido', 'Flera restauranger i stan', 'Lettisk husmanskost på bricka till bra pris. Potatisplättar och sallader finns alltid.', 'wvg'],
-      ['Fat Pumpkin', 'Grēcinieku iela 30/25', 'Veganskt i gamla stan, 12–22.', 'wvg'],
-      ['Café Veronika', 'Ganību dambis 18c', 'Matsal i sovjetstil. Dagens för runt 4 euro.', 'wvg']
+      ['MiiT Coffee', 'Lāčplēša iela 10', 'Vegetariskt och veganskt kafé norr om gamla stan. Lunch på vardagar.', 'miit'],
+      ['Café Veronika', 'Ganību dambis 18c', 'Lunchbistro för 5–10 euro. Öppet vardagar 11–16, stängt på helgen.', 'rgv']
     ],
     see: [
       ['Centralmarknaden', 'Fem hallar byggda av tyska zeppelinhangarer från första världskriget. Över 3 000 stånd.', 'wrm'],
@@ -423,9 +427,9 @@ Object.assign(GUIDES, {
       ['Gå till arenan', 'Gradski stadion ligger ungefär en kilometer nordost om centrum.', 'wvj'],
       ['Bortasektionen', 'Arenan har en egen sektion för bortafans.', 'wbs']
     ],
-    pick: ['MCB – The Master Craft Brewery', 'Hantverksöl och mexikansk mat. Bäst om du vill ha något annat än stans egen Nektar.', 'wvj rgb'],
+    pick: ['MCB, The Master Craft Brewery', 'Hantverksöl och mexikansk mat. Bäst om du vill ha något annat än stans egen Nektar.', 'wvj rgb'],
     pubs: [
-      ['MCB – The Master Craft Brewery', 'Bulevar vojvode Stepe Stepanovića 44', 'Hantverksöl och mexikansk mat.', 'stan craft mat', '', 'wvj rgb'],
+      ['MCB, The Master Craft Brewery', 'Bulevar vojvode Stepe Stepanovića 44', 'Hantverksöl och mexikansk mat.', 'stan craft mat', '', 'wvj rgb'],
       ['Mac Tire Pub', 'Centrum', 'Irländsk pub med höga betyg. Adressen saknas i vår källa.', 'stan', '', 'rgb'],
       ['Demofest klub', 'Patre 5, vid fästningen', 'Konserter och normala priser.', 'stan', '', 'wvj'],
       ['Kafana Poslednja šansa', 'Slatinska 4', 'Kafana med dans och livemusik. Öppet torsdag till lördag från 21.', 'stan', '', 'iyk'],

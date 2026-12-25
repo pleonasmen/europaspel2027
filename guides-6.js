@@ -32,8 +32,7 @@ Object.assign(SOURCES, {
   tzcl: ['Wikipedia: Dečić', 'https://en.wikipedia.org/wiki/FK_De%C4%8Di%C4%87', '26 nov 2026'],
   ulwv: ['Wikivoyage: Ulcinj', 'https://en.wikivoyage.org/wiki/Ulcinj', '2015–2024'],
   ulcl: ['Wikipedia: Otrant', 'https://en.wikipedia.org/wiki/FK_Otrant', '26 nov 2026'],
-  ulln: ['Lonely Planet: uteliv i Ulcinj', 'https://www.lonelyplanet.com/montenegro/coastal-montenegro/ulcinj/nightlife', 'via sökresultat dec 2026'],
-  ulhw: ['Hostelworld: Montenegro', 'https://www.hostelworld.com/blog/?p=1303329', 'via sökresultat dec 2026'],
+  ulhw: ['Hostelworld: Montenegro', 'https://www.hostelworld.com/blog/europe/montenegro/ulcinj/', 'via sökresultat dec 2026'],
   bact: ['Culture Trip: barer i Bar', 'https://theculturetrip.com/europe/montenegro/articles/the-7-best-bars-in-bar-montenegro', 'odaterad, via sökresultat'],
   bato: ['Wikipedia: staden Bar', 'https://en.wikipedia.org/wiki/Bar,_Montenegro', LAST],
   bacl: ['Wikipedia: Mornar', 'https://en.wikipedia.org/wiki/FK_Mornar', '22 dec 2026'],
@@ -240,7 +239,7 @@ Object.assign(GUIDES, {
   tetovo: {
     city: 'Tetovo', base: 'Skopje', club: 'shkendija', land: 'Nordmakedonien', sky: ['#fbe9cc', '#b7c7a4'], ink: '#2c2d3e', mid: '#8c5a4a',
     lead: 'Staden med den målade moskén. Matchen spelas troligen i Skopje, för arenan byggs om.',
-    first: KVAL1B,
+    first: KVAL1,
     route: [
       ARN,
       ['Flyg till Skopje (SKP)', 'Direktflyg från Arlanda med Wizz Air, enligt linjelistan i december 2026.', 't004'],
@@ -378,10 +377,8 @@ Object.assign(GUIDES, {
       ['Till Olympic Stadium', 'Arenan ligger vid Velika Plaža, utanför stan.', 'ulcl'],
       NOAWAY
     ],
-    pick: ['Sunset Beach', 'Liten strandbar på klipporna under gamla stan.', 'ulln'],
+    pick: ['Barerna på Mala Plaža', 'Flera ställen på rad under gamla stan. En öl kostar 2–3 euro.', 'ulwv ulhw'],
     pubs: [
-      ['Sunset Beach', 'Västra sidan av gamla stan', 'Solsängar och bord på klipporna.', 'stan', '', 'ulln'],
-      ['Provocateur', 'Mala Plaža', 'Klubb på en gård i strandens västra ände. Lugnare än den ser ut.', 'stan', '', 'ulln'],
       ['Barerna på Mala Plaža', 'Under gamla stan', 'Här finns de flesta barerna. En öl kostar 2–3 euro.', 'stan billigt', '2–3 €', 'ulwv ulhw']
     ],
     match: [

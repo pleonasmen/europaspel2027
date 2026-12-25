@@ -105,7 +105,7 @@ header .brand svg{width:22px;height:22px}
 /* story */
 .story{background:var(--sky);color:var(--ink);min-height:74vh}.story a{color:var(--ink)}
 .trail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:16px;margin-bottom:clamp(28px,5vw,60px)}.trail a,.trail span{min-height:32px}
-.story h1{margin:10px 0 28px}.story .yr{font-size:22px;font-weight:700;color:var(--link)}
+.story h1{margin:10px 0 28px}@media(max-width:340px){.story h1{font-size:36px}}.story .yr{font-size:22px;font-weight:700;color:var(--link)}
 .story .bd p{font-size:clamp(19px,2vw,23px);line-height:1.5;margin-bottom:18px;max-width:60ch}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:34px}
 .next a{background:var(--card);border:1px solid var(--edge);text-decoration:none;padding:18px;border-radius:8px;display:grid;gap:4px}.next a:hover{border-color:var(--link)}.next b{font-size:22px;line-height:1.15}.next span{font-size:15px}

@@ -2,7 +2,8 @@
 const SOURCES = {
   lf: ['LiberoGuide: Ferencváros', 'https://liberoguide.com/ferencvaros/', 'odaterad'],
   lbp: ['LiberoGuide: Budapest', 'https://liberoguide.com/budapest/', 'odaterad'],
-  hu: ['Hungary Unlocked: ruinbarer', 'https://hungaryunlocked.com/5-best-ruin-bars-in-budapest', 'priser kollade 21 dec 2026'],
+  jbm: ['Just Budapest: Mazel Tov', 'https://justbudapest.com/mazel-tov/', 'läst 24 dec 2026'],
+  hu: ['Hungary Unlocked: ruinbarer', 'https://hungaryunlocked.com/budapests-best-top-10-ruin-bars/', 'priser kollade 21 dec 2026'],
   bkk: ['BKK: biljettpriser', 'https://bkk.hu/en/tickets-and-passes/prices/', 'läst 23 dec 2026'],
   sp: ['Tottenham: reseinfo Ferencváros', 'https://www.tottenhamhotspur.com/news/2024/september/travel-information-ferencv%C3%A1rosi-tc-hungary-vs-spurs-uefa-europa-league', 'sep 2024'],
   lbg: ['LiberoGuide: Belgrad', 'https://liberoguide.com/belgrade/', 'odaterad'],
@@ -83,7 +84,7 @@ const GUIDES = {
     ],
     food: [
       ['Kőleves', 'Kazinczy utca 37–41', 'Gulasch för 2 350 Ft (liten) eller 3 380 Ft (stor). Stängt måndagar.', 'hu'],
-      ['Mazel Tov', 'Akácfa utca 47', 'Hummus från 3 490 Ft, bra om du äter vegetariskt. Serviceavgiften stod som 15 % på den engelska menyn och 7 % på den ungerska.', 'hu'],
+      ['Mazel Tov', 'Akácfa utca 47', 'Hummus och andra smårätter för 2 950–4 400 Ft, bra om du äter vegetariskt. Serviceavgift på 13–15 % läggs på notan.', 'jbm'],
       ['Zöld Villám', 'Gångtunneln vid Népliget', 'Billig varm mat på väg till matchen.', 'lf'],
       ['Fradi sportkocka', 'Klubbshoppen', 'Chokladkub med persikobrandy. Souvenir som inte överlever hemresan.', 'lf']
     ],

@@ -32,7 +32,7 @@ Object.assign(SOURCES, {
   tuvf: ['Visit Finland: mat och dryck i Åbo', 'https://www.visitfinland.com/en/articles/best-food-and-drinks-turku-vaasa-oulu/', 'via sökresultat dec 2026'],
   tukb: ['Visit Finland: KBC Taproom', 'https://visitfinland.com/en/product/b257762a-8ba3-474a-b1ca-5fc24a7805a2/kbc-taproom', 'via sökresultat dec 2026'],
   tucc: ['Tripadvisor: Cosmic Comic Cafe', 'https://www.tripadvisor.com/--d815036.html', 'via sökresultat dec 2026'],
-  tufs: ['Foursquare: pubar i Åbo', 'https://redirect.foursquare.com/johanp5923823/list/mustvisit-pubs-in-turku', 'via sökresultat dec 2026'],
+  tufs: ['Fonecta: Uusi Apteekki', 'https://www.fonecta.fi/profiili/seurusteluravintola-uusi-apteekki/361095', 'läst 24 dec 2026'],
   anlg: ['LiberoGuide: Andorra', 'https://liberoguide.com/andorra/', 'odaterad'],
   anwv: ['Wikivoyage: Andorra la Vella', 'https://en.wikivoyage.org/wiki/Andorra_la_Vella', LAST],
   anwa: ['Wikivoyage: Andorra', 'https://en.wikivoyage.org/wiki/Andorra', LAST],
@@ -214,7 +214,7 @@ Object.assign(GUIDES, {
     pick: ['Koulu', 'Bryggeripub i en gammal skola. Egen öl och cider.', 'tuko tuvf'],
     pubs: [
       ['Koulu', 'Eerikinkatu 18', 'Finlands största bryggerirestaurang, i en gammal skola.', 'stan craft mat', '', 'tuko tuvf'],
-      ['Uusi Apteekki', 'Kaskenkatu 1', 'Bar i ett gammalt apotek.', 'stan', '', 'tuvf tufs'],
+      ['Uusi Apteekki', 'Kaskenkatu 1', 'Bar i ett gammalt apotek. Kolla att den har öppet.', 'stan', '', 'tufs'],
       ['KBC Taproom', 'Graniittilinnankatu 2', 'Kakolas bryggeri, i det gamla fängelseområdet.', 'stan craft mat', '', 'tukb'],
       ['Cosmic Comic Cafe', 'Kauppiaskatu 4', 'Serier på väggarna och ett stort urval av öl.', 'stan craft', '', 'tucc'],
       ["Bock's Pub", 'Åbo', 'Pub intill ett litet bryggeri i en gammal iskällare.', 'craft', '', 'tuvf']
@@ -300,9 +300,9 @@ Object.assign(GUIDES, {
       ['Till arenan', 'Troligen Tórsvøllur i Tórshavn, en kilometer norr om centrum, eller Svangaskarð i Toftir.', 'fons fowt'],
       NOAWAY
     ],
-    pick: ['Mikkeller Tórshavn', 'Sexton kranar i ett 500 år gammalt trähus.', 'fomi'],
+    pick: ['Mikkeller Tórshavn', 'Sexton kranar i ett flera hundra år gammalt trähus.', 'fomi'],
     pubs: [
-      ['Mikkeller Tórshavn', 'Gongin 2, Tórshavn', 'Hantverksöl i ett 500 år gammalt trähus. Sexton kranar.', 'stan craft', '', 'fomi'],
+      ['Mikkeller Tórshavn', 'Gongin 2, Tórshavn', 'Hantverksöl i ett flera hundra år gammalt trähus. Sexton kranar.', 'stan craft', '', 'fomi'],
       ['OY Brewing', 'Falkavegur 4, Tórshavn', 'Bryggeripub med mat och livemusik.', 'stan craft mat', '', 'fooy'],
       ['Irish Pub', 'Gríms Kambansgøta 13, Tórshavn', 'Färöiskt öl och Guinness på fat. Öppet till fyra på helgen. Köket stänger 21.', 'stan mat', '', 'fowt'],
       ['Sirkus', 'Vid hamnen, Tórshavn', 'Fotboll på tv.', 'stan tv', '', 'fotl'],

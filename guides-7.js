@@ -37,7 +37,6 @@ Object.assign(SOURCES, {
   mdgo: ['GOV.UK: Moldavien', 'https://www.gov.uk/foreign-travel-advice/moldova', LAST],
   mdta: ['Spotted by Locals: Taproom 27', 'https://www.spottedbylocals.com/chisinau/taproom-27', 'jun 2025, via sökresultat'],
   mdun: ['Unusual Traveler: Chișinău', 'https://www.unusualtraveler.com/?p=23619', 'via sökresultat dec 2026'],
-  mdli: ['Table Journey: Taproom by Litra', 'https://tablejourney.com/moldova/chisinau/bars/taproom-by-litra/', 'via sökresultat dec 2026'],
   mdsm: ['Travelmag: barer i Chișinău', 'https://www.travelmag.com/?p=27035', 'via sökresultat dec 2026'],
   mdpe: ['Wikipedia: Petrocub', 'https://en.wikipedia.org/wiki/FC_Petrocub_H%C3%AEnce%C8%99ti', '26 nov 2026'],
   mdhi: ['Wikipedia: Hîncești', 'https://en.wikipedia.org/wiki/H%C3%AEnce%C8%99ti', '12 sep 2026'],
@@ -260,7 +259,7 @@ Object.assign(GUIDES, {
     pubs: [
       ['Taproom 27', 'Vasile Alecsandri 117/1', 'Moldavisk hantverksöl på fat.', 'stan craft', '', 'mdta mdun'],
       ['Smokehouse', 'Bredvid Taproom 27', 'Över tjugo kranar och frågesport på tisdagar.', 'stan craft mat', '', 'mdsm'],
-      ['Litra Taproom', 'Șoseaua Muncești 77', 'Bryggeriets egen bar. Öppnar 16 på vardagar.', 'stan craft', '', 'mdli mdun']
+      ['LaBREWtory', 'Șoseaua Muncești 77', 'Två amerikaners bryggeri med bar och bakgård. Öppnar 16 på vardagar. Serverar ingen mat.', 'craft', '', 'mdun']
     ],
     match: [
       ['Zimbru-stadion', 'Tar 10 104 och öppnade 2006. Flera moldaviska klubbar spelar sina Europamatcher här.', 'mdst'],
@@ -303,7 +302,7 @@ Object.assign(GUIDES, {
     pubs: [
       ['Taproom 27', 'Vasile Alecsandri 117/1, Chișinău', 'Moldavisk hantverksöl på fat.', 'stan craft', '', 'mdta mdun'],
       ['Smokehouse', 'Bredvid Taproom 27, Chișinău', 'Över tjugo kranar.', 'stan craft mat', '', 'mdsm'],
-      ['Litra Taproom', 'Șoseaua Muncești 77, Chișinău', 'Bryggeriets egen bar.', 'stan craft', '', 'mdli mdun']
+      ['LaBREWtory', 'Șoseaua Muncești 77, Chișinău', 'Två amerikaners bryggeri med bar och bakgård.', 'craft', '', 'mdun']
     ],
     match: [
       ['Troligen i Chișinău', 'Arenan i Hîncești tar bara 1 633. Mot Egnatia 2026 kom nästan 8 800 till Zimbru-stadion.', 'mdpe q26'],

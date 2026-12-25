@@ -284,10 +284,12 @@ function drawn() {
 }
 const TAGF = { alla: ['Alla', () => true], qualified: ['Redan klara', c => c.odds === 'qualified'], leads: ['Leder ligan', c => c.leads === true], favourite: ['Titelfavoriter', c => c.odds === 'favourite'], contender: ['Titelkandidater', c => c.odds === 'contender'], outsider: ['Outsiders', c => c.odds === 'outsider'] };
 const row = (c, s) => `<li><a href="${href(c)}"><i style="background:linear-gradient(90deg,${esc(c.col[0])} 50%,${esc(c.col[1])} 50%)"></i><b>${esc(c.name)}</b><em>${canMeet(c, leg) ? odds(c, leg) : 'Först i playoff'}</em><span>${esc(town(c))}, ${esc(SV[c.assoc])}</span><s>${s === 'beer' ? (c.city.beerSek ? 'Öl ' + c.city.beerSek.kr + ' kr' : 'Ölpris saknas') : s === 'fly' ? 'från ' + kr(sek(c)[0]) : nf.format(c.km) + ' km'}</s><small class="tags">${tags(c)}${guideOf(c) ? '<span class="tag t-guide">Djupguide</span>' : neutral(c) ? '<span class="tag t-guide">Troligen neutral arena</span>' : ''}</small></a></li>`;
+// Search without accents, so that gyor finds Győr and kobenhavn finds København.
+const fold = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[łøđıə]/g, x => ({ 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ı': 'i', 'ə': 'a' })[x]);
 function list() {
-  const q = document.getElementById('q').value.trim().toLowerCase(), s = document.getElementById('sort').value, b = c => c.city.beerSek?.kr ?? 999, f = c => sek(c)[0] + sek(c)[1];
+  const q = fold(document.getElementById('q').value.trim()), s = document.getElementById('sort').value, b = c => c.city.beerSek?.kr ?? 999, f = c => sek(c)[0] + sek(c)[1];
   const cmp = { p: (a, c) => val(c, leg) - val(a, leg), km: (a, c) => a.km - c.km, far: (a, c) => c.km - a.km, beer: (a, c) => b(a) - b(c), fly: (a, c) => f(a) - f(c), name: (a, c) => a.name.localeCompare(c.name, 'sv') }[s];
-  const all = clubs.filter(c => [c.name, c.city.name, town(c), SV[c.assoc]].join(' ').toLowerCase().includes(q) && TAGF[tagF][1](c)).sort(cmp), low = all.filter(c => canMeet(c, leg) && !seen(c, leg)), out = q ? all.filter(c => !canMeet(c, leg)) : [];
+  const all = clubs.filter(c => fold([c.name, c.city.name, town(c), SV[c.assoc], c.id.replace(/-/g, ' ')].join(' ')).includes(q) && TAGF[tagF][1](c)).sort(cmp), low = all.filter(c => canMeet(c, leg) && !seen(c, leg)), out = q ? all.filter(c => !canMeet(c, leg)) : [];
   const l = [...all.filter(c => seen(c, leg)), ...(rare || q ? low : []), ...out], more = document.getElementById('rare');
   more.hidden = rare || !!q || !low.length; more.textContent = `Visa även ${low.length} klubbar med mycket liten chans`;
   document.getElementById('cnt').textContent = `Visar ${l.length} av ${clubs.length} klubbar`;
@@ -302,7 +304,7 @@ function budget(k, c, extra) {
     const calc = () => { const g = x => Math.max(0, +document.getElementById('b-' + x).value || 0); Object.keys(F).forEach(x => v[x] = g(x)); store.set('b-' + k, v); document.getElementById('total').textContent = kr(v.fly + v.natter * v.hotell + (v.natter + 1) * v.mat + v.ol * beer); };
     Object.keys(F).forEach(x => document.getElementById('b-' + x).oninput = calc); calc();
   });
-  return `<section class="band" id="planboken"><div class="in two"><div><h2>Vad kostar resan?</h2><p class="lede">Ändra siffrorna så räknar vi om. Matchbiljetten är inte med.</p><div class="total" id="total" style="margin-top:24px" aria-live="polite"></div>${extra}</div><div class="sum">${Object.entries(F).map(([x, t]) => `<label for="b-${x}"><span>${t}</span><input id="b-${x}" type="number" min="0" inputmode="numeric" value="${v[x]}"></label>`).join('')}<p class="src">En stor öl räknas till ${beer} kr (${c.city.beerSek ? `<a href="${esc(SOURCES[c.city.beerSek.src || 'nb'][1])}">${c.city.beerSek.src ? esc(SOURCES[c.city.beerSek.src][0]) : 'Numbeo'}</a>, ${esc(c.city.beerSek.from)}` : 'antagande, uppgift saknas'}). Flygpriset är en grov uppskattning, ${kr(sek(c)[0])} till ${kr(sek(c)[1])}. Boende och mat är exempelvärden.</p></div></div></section>`;
+  return `<section class="band" id="planboken"><div class="in two"><div><h2>Vad kostar resan?</h2><p class="lede">Ändra siffrorna så räknar vi om. Matchbiljetten är inte med.</p><div class="total" id="total" style="margin-top:24px" aria-live="polite"></div>${extra}</div><div class="sum">${Object.entries(F).map(([x, t]) => `<label for="b-${x}"><span>${t}</span><input id="b-${x}" type="number" min="0" inputmode="numeric" value="${v[x]}"></label>`).join('')}<p class="src">En stor öl räknas till ${beer} kr (${c.city.beerSek ? `<a href="${esc(SOURCES[c.city.beerSek.src || 'nb'][1])}">${c.city.beerSek.src ? esc(SOURCES[c.city.beerSek.src][0]) : 'Numbeo'}</a>, ${esc(c.city.beerSek.from.replace(' – ', ' eftersom '))}` : 'antagande, uppgift saknas'}). Flygpriset är en grov uppskattning, ${kr(sek(c)[0])} till ${kr(sek(c)[1])}. Boende och mat är exempelvärden.</p></div></div></section>`;
 }
 const kirOf = c => KIR[c.id] || KIR[guideOf(c) || cityGuide(c)];
 const kirIcon = '<svg viewBox="0 0 20 68" aria-hidden="true"><path d="M7 14v11c0 5-5 7-5 14v25a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 18 64V39c0-7-5-9-5-14V14z" fill="#a3245c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 1.5h5A1.5 1.5 0 0 1 14 3v12H6V3a1.5 1.5 0 0 1 1.5-1.5zM2 44h16v12H2z" fill="#fff"/></svg>';
@@ -436,7 +438,7 @@ function route() {
   else if (h.startsWith('spar-') && known(h)) { story(h.slice(5)); on = 'resmal'; name = STORIES[h.slice(5)][0]; }
   else if (h.startsWith('klubb-') && known(h)) { club(h.slice(6)); on = 'klubbar'; name = byId[h.slice(6)].name; }
   else home();
-  document.title = (name ? name + ' – ' : '') + 'Europaspel 2027';
+  document.title = (name ? name + ' | ' : '') + 'Europaspel 2027';
   document.querySelectorAll('header nav a').forEach(a => { const me = a.getAttribute('href') === url(on); if (me) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current'); });
 }
 // New page: start at the top. Back and forward: return to where you were.
