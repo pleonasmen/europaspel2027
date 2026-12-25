@@ -1,7 +1,7 @@
 {
 const app = document.getElementById('app'), { map, clubs, cfg } = DATA, byId = Object.fromEntries(clubs.map(c => [c.id, c]));
-// Title contenders without a page of their own. They take part in the draws but are not listed.
-const field = [...clubs, ...DATA.others], inField = Object.fromEntries(field.map(c => [c.id, c])), missing = Math.round(DATA.others.reduce((s, c) => s + c.chance, 0));
+// Title contenders without a page of their own. They count in the percentages but are never shown.
+const field = [...clubs, ...DATA.others], missing = Math.round(DATA.others.reduce((s, c) => s + c.chance, 0));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = new Intl.NumberFormat('sv-SE'), kr = n => nf.format(Math.round(n)) + ' kr';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ep27-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('ep27-' + k, JSON.stringify(v)); } catch {} } };
@@ -12,7 +12,8 @@ const PATHS = 'paths' in document.documentElement.dataset, SLUG = { barmne: 'bar
 globalThis.SITE = { SLUG };   // read by scripts/build-pages.mjs
 const url = k => !PATHS ? '#' + k : k === 'hem' ? '/' : `/${SLUG[k] || k}/`;
 const keyOf = path => { const s = path.replace(/^\/|\/(index\.html)?$/g, ''); return Object.keys(SLUG).find(k => SLUG[k] === s) || s || 'hem'; };
-const neutral = c => !!c.venue || c.assoc === 'Israel' || c.id === 'sheriff';   // clubs that cannot host at home
+const bare = c => ['Israel', 'Ukraine', 'Belarus'].includes(c.assoc);   // unknown venue: nothing about travel, prices or the home town
+const neutral = c => bare(c) || c.id === 'sheriff';   // clubs that cannot host at home
 const href = c => url(guideOf(c) || 'klubb-' + c.id), sek = c => (c.venue || c.travel).sek, town = c => c.venue ? c.venue.city : c.city.name;
 const src = k => k ? `<div class="src">Källa: ${k.split(' ').map(x => `<a href="${esc(SOURCES[x][1])}" title="${esc(SOURCES[x][2])}">${esc(SOURCES[x][0])}</a>`).join(', ')}</div>` : '';
 // Map links point to the town the place is in, which is not always the club's own town.
@@ -140,9 +141,9 @@ function mapCards() {
   const later = () => { if (!timer) timer = setTimeout(hide, 450); };   // time to move the mouse onto the card
   const show = a => {
     stay(); drop(); if (a === cur) return; hide(); cur = a; a.classList.add('cur');
-    const c = byId[a.dataset.c], k = c && guideOf(c), beer = c?.city.beerSek;
+    const c = byId[a.dataset.c], k = c && guideOf(c), beer = c && !bare(c) && c.city.beerSek;
     card.setAttribute('href', c ? href(c) : a.href); card.target = c ? '' : '_blank'; card.rel = c ? '' : 'noopener';
-    card.innerHTML = !c ? `<div class="pic vs">${star}</div><div class="tx"><b>Bli medlem i Västra Sidan</b><u>Till medlemssidan</u></div>` : `<div class="pic">${k ? poster(k) : `<i style="background:linear-gradient(90deg,${c.col[0]} 50%,${c.col[1]} 50%)"></i>`}</div><div class="tx"><b>${esc(town(c))}</b><span>${esc(c.name)}</span><em>${leg === '1' ? 'Chans i kval 2' : LEG[leg].t}: ${odds(c, leg).toLowerCase()}</em>${beer ? `<em>Stor öl: ca ${beer.kr} kr</em>` : ''}<u>${k ? 'Läs guiden' : 'Se kortguiden'}</u></div>`;
+    card.innerHTML = !c ? `<div class="pic vs">${star}</div><div class="tx"><b>Bli medlem i Västra Sidan</b><u>Till medlemssidan</u></div>` : `<div class="pic">${k ? poster(k) : `<i style="background:linear-gradient(90deg,${c.col[0]} 50%,${c.col[1]} 50%)"></i>`}</div><div class="tx"><b>${esc(town(c))}</b><span>${esc(c.name)}</span><em>${leg === '1' ? 'Chans i kval 2' : LEG[leg].t}: ${odds(c, leg).toLowerCase()}</em>${beer ? `<em>Stor öl: ca ${beer.kr} kr</em>` : ''}<u>${k ? 'Läs guiden' : bare(c) ? 'Läs om klubben' : 'Se kortguiden'}</u></div>`;
     card.hidden = false;
     const m = box.getBoundingClientRect(), h = document.querySelector('.hero').getBoundingClientRect(), d = (a.querySelector('.dot') || a.querySelector('i') || a).getBoundingClientRect(), w = card.offsetWidth, H = card.offsetHeight, x = d.left + d.width / 2, side = document.querySelector('.hero .txt').getBoundingClientRect().right;   // keep clear of the heading when it sits beside the map
     const top = Math.max(h.top, 68, side < innerWidth * .6 ? 0 : m.top) + 8, up = d.top - H - 10, clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
@@ -228,7 +229,7 @@ function kallor() {
   ];
   const ENDSRC = { Finland: 'https://www.bbc.com/sport/football/finnish-veikkausliiga/scores-fixtures/2026-11', Wales: 'https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-season-dates-confirmed/', Romania: 'https://evz.ro/superliga-2026-2027-va-incepe-pe-11-iulie-in-timpul-campionatului-mondial-de-fotbal.html', Slovakia: 'https://www.teraz.sk/futbal/nova-sezona-nike-ligy-odstartuje-v-z/969283-clanok.html', Montenegro: 'https://fscg.me/takmicenja/meridianbet-1-cfl/' };   // last round, where Wikipedia is wrong or silent
   const TABLE = { Malta: W + '2026–27_Maltese_Premier_League', Andorra: 'https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Andorra_2026-27', 'San Marino': 'https://it.wikipedia.org/wiki/Campionato_Sammarinese_2026-2027' };   // table and end date come from different pages
-  const lent = {}; clubs.forEach(c => { const b = c.city.beerSek; if (b && b.from.split(' – ')[0] !== town(c)) (lent[b.from.split(' – ')[0].replace(', snitt', ' (snitt för landet)')] ??= new Set()).add(town(c)); });
+  const lent = {}; clubs.forEach(c => { const b = !bare(c) && c.city.beerSek; if (b && b.from.split(' – ')[0] !== town(c)) (lent[b.from.split(' – ')[0].replace(', snitt', ' (snitt för landet)')] ??= new Set()).add(town(c)); });
   const names = s => [...new Set([...s].flatMap(x => x.split('/')))].sort(sv).join(', ');
   const none = names(clubs.filter(c => !c.city.beerSek).map(town));
   const seenUrl = new Set(), site = { 'en.wikipedia.org': 'Wikipedia', 'liberoguide.com': 'LiberoGuide', 'en.wikivoyage.org': 'Wikivoyage' }, G = { Wikipedia: [], LiberoGuide: [], Wikivoyage: [], 'Övriga: klubbar, turistbyråer, kollektivtrafik, tidningar och bloggar': [] }, rest = Object.keys(G)[3];
@@ -240,7 +241,7 @@ function kallor() {
   <section class="band"><div class="in"><h2>Det här är inte hämtat från en källa</h2>${items([
     ['Chansen att vi möts', 'Vår egen beräkning från tusentals simulerade lottningar. Den bygger på tabellerna, oddsen och rankingen ovan, men också på antaganden.'],
     ['Titelchanser utan odds', 'I ligor där vi inte har hittat odds har vi simulerat resten av säsongen.'],
-    ['Klubbar utan egen sida', `${DATA.others.length} klubbar till har en liten chans att vinna sin liga. De är med i lottningarna men har ingen sida. Tillsammans är de motståndare i kval 2 i ungefär ${missing} av 100 lottningar.`],
+    ['Klubbar utan egen sida', `${DATA.others.length} klubbar till har en liten chans att vinna sin liga. De räknas med i procenten men visas inte på sajten. Tillsammans är de motståndare i kval 2 i ungefär ${missing} av 100 lottningar. Knappen Lotta kval 2 hoppar över dem.`],
     ['Flygpriser', 'Grova uppskattningar. De är inte hämtade från något flygbolag.'],
     ['Klubbfakta och kortguider', 'Arenor, meriter, julitemperaturer och tipsen i kortguiderna är till stor del skrivna av AI och inte kontrollerade mot en källa.'],
     ['Punkter utan källa i guiderna', 'Våra egna råd, eller sådant vi har letat efter utan att hitta.'],
@@ -252,7 +253,7 @@ function kallor() {
   ${fold('Ligorna', DATA.leagues.length + ' ligor', 'Sidorna vi har använt för tabeller och slutdatum, hämtade 23 december 2026.', [...DATA.leagues].sort((a, b) => sv(SV[a.assoc], SV[b.assoc])).map(l => `<li>${A(`${SV[l.assoc]}, ${l.name}`, l.src)}${TABLE[l.assoc] ? ` och ${A('tabellen', TABLE[l.assoc])}` : ''}${ENDSRC[l.assoc] ? ` och ${A('slutdatumet', ENDSRC[l.assoc])}` : ''}</li>`))}</div></section>`;
 }
 function klubbar() {
-  app.innerHTML = `<section class="band"><div class="in"><h1>Klubbarna vi kan möta</h1><div class="picker" style="margin-top:24px"></div><h2 id="legh" aria-live="polite"></h2><p class="lede" id="legn"></p><div id="host"></div><div id="sok"><div class="tools"><input id="q" type="search" placeholder="Sök klubb, stad eller land" aria-label="Sök klubb, stad eller land"><select id="sort" aria-label="Sortera"><option value="p">Troligast först</option><option value="km">Närmast först</option><option value="far">Längst bort först</option><option value="beer">Billigast öl först</option><option value="fly">Billigast flyg först</option><option value="name">Namn</option></select></div><div class="chips" id="tagf" role="group" aria-label="Visa klubbar efter läge i ligan">${Object.entries(TAGF).map(([k, [t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === tagF}">${t}</button>`).join('')}</div><p class="src" style="margin:8px 0 14px">Titelfavorit: minst 50 % titelchans. Titelkandidat: 10–50 %. Outsider: under 10 %. ${SRC} I ungefär ${missing} av 100 lottningar möter vi en klubb som inte finns med här.</p><p id="cnt" class="cnt"></p><ul class="clubs" id="list"></ul><button type="button" class="btn ghost" id="rare" style="margin-top:18px" hidden></button><p class="src" style="margin-top:14px">Ölpriser: <a href="${SOURCES.nb[1]}">Numbeo</a>, december 2026. Flygpriser är grova uppskattningar.</p></div></div></section>`;
+  app.innerHTML = `<section class="band"><div class="in"><h1>Klubbarna vi kan möta</h1><div class="picker" style="margin-top:24px"></div><h2 id="legh" aria-live="polite"></h2><p class="lede" id="legn"></p><div id="host"></div><div id="sok"><div class="tools"><input id="q" type="search" placeholder="Sök klubb, stad eller land" aria-label="Sök klubb, stad eller land"><select id="sort" aria-label="Sortera"><option value="p">Troligast först</option><option value="km">Närmast först</option><option value="far">Längst bort först</option><option value="beer">Billigast öl först</option><option value="fly">Billigast flyg först</option><option value="name">Namn</option></select></div><div class="chips" id="tagf" role="group" aria-label="Visa klubbar efter läge i ligan">${Object.entries(TAGF).map(([k, [t]]) => `<button type="button" data-f="${k}" aria-pressed="${k === tagF}">${t}</button>`).join('')}</div><p class="src" style="margin:8px 0 14px">Titelfavorit: minst 50 % titelchans. Titelkandidat: 10–50 %. Outsider: under 10 %. ${SRC}</p><p id="cnt" class="cnt"></p><ul class="clubs" id="list"></ul><button type="button" class="btn ghost" id="rare" style="margin-top:18px" hidden></button><p class="src" style="margin-top:14px">Ölpriser: <a href="${SOURCES.nb[1]}">Numbeo</a>, december 2026. Flygpriser är grova uppskattningar.</p></div></div></section>`;
   const q = document.getElementById('q'), sort = document.getElementById('sort'); q.value = ui.q; sort.value = ui.sort;
   setLeg(leg);
   document.getElementById('rare').onclick = () => { rare = true; list(); };
@@ -265,7 +266,9 @@ const titleProc = c => c.titleP >= .995 ? 'över 99 %' : proc(100 * c.titleP);
 const skips = c => c.up ? `<section class="band tint" style="padding-block:24px"><div class="in"><h3>Kan slippa kvalet</h3><p class="lede">${esc(c.name)} går direkt till ligafasen i Champions League i ungefär ${c.up} av 100 simulerade somrar. Då kan vi inte möta dem i kvalet. ${c.entry === 'Q2' ? 'De kan också flyttas upp till playoff, och då kan vi inte mötas tidigare än så. ' : ''}<a href="${url('vagar')}">Så fungerar regeln</a></p></div></section>` : '';
 function drawn() {
   if (!seed) return;
-  const d = HundSim.drawQ2(cfg, field, seed), c = inField[d.opp.id], page = !!byId[c.id], el = document.getElementById('drawn'), o = d.oppEntry.teams.find(t => t.id !== c.id), other = o && inField[o.id];
+  let d = HundSim.drawQ2(cfg, field, seed);
+  while (!d.oppEntry.teams.every(t => byId[t.id])) d = HundSim.drawQ2(cfg, field, ++seed);   // draw again if a club without a page would show
+  const c = byId[d.opp.id], el = document.getElementById('drawn'), o = d.oppEntry.teams.find(t => t.id !== c.id), other = o && byId[o.id];
   const p = c.chance, n0 = 100 / p, n = n0 < 30 ? Math.round(n0) : Math.round(n0 / 10) * 10, k = .8, pq = other ? Math.round(100 * c.coef ** k / (c.coef ** k + other.coef ** k)) : 0, land = SV[c.assoc];
   const rare = p >= 5 ? 'Ett av de troligaste utfallen.' : p >= 1 ? 'Fullt möjligt, men ingen favorit.' : 'Ett ovanligt utfall.';
   const how = [
@@ -276,19 +279,19 @@ function drawn() {
   if (!other && c.entry === 'Q1') how[1] = `${esc(c.name)} fick hoppa över kvalomgång 1, eftersom ${esc(d.ch.up.name)} gick direkt till ligafasen i den här lottningen.`;
   const open = el.querySelector('details')?.open; // folded at first, stays as the visitor left it between draws
   el.hidden = false;
-  el.innerHTML = `<div class="in"><div class="who"><small>Simulerad lottning, kval 2</small><b>${esc(c.name)}, ${page ? esc(town(c)) : land}</b><p>${page ? nf.format(c.km) + ' km från Uppsala' : 'Vi har ingen sida för klubben än.'}</p></div>
+  el.innerHTML = `<div class="in"><div class="who"><small>Simulerad lottning, kval 2</small><b>${esc(c.name)}, ${esc(town(c))}</b><p>${bare(c) ? 'Troligen neutral arena' : nf.format(c.km) + ' km från Uppsala'}</p></div>
   <div class="pc"><b>${proc(p)}</b><p>${p >= .1 ? `Ungefär 1 av ${nf.format(n)} lottningar ger ${esc(c.name)}. ` : 'Färre än 1 av 1 000 lottningar. '}${rare}</p></div>
-  <div class="acts">${page ? `<a class="btn" href="${href(c)}">Res till ${esc(town(c))}</a>` : ''}<button type="button" class="btn${page ? ' ghost' : ''}" id="again">Lotta igen</button></div>
+  <div class="acts"><a class="btn" href="${href(c)}">${bare(c) ? 'Läs om ' + esc(c.name) : 'Res till ' + esc(town(c))}</a><button type="button" class="btn ghost" id="again">Lotta igen</button></div>
   <details${open ? ' open' : ''}><summary>Så kom vi fram till det</summary><ol>${how.map(h => `<li>${h}</li>`).join('')}</ol><p>De riktiga lottningarna görs i juni 2027. Dagen är inte fastställd än.</p></details><p class="src" style="margin-top:12px">Simulerad lottning, baserad på uppskattningar gjorda av AI. Ta den med en nypa salt.</p></div>`;
   document.getElementById('again').onclick = () => { document.getElementById('spin').click(); document.getElementById('again').focus({ preventScroll: true }); };
 }
 const TAGF = { alla: ['Alla', () => true], qualified: ['Redan klara', c => c.odds === 'qualified'], leads: ['Leder ligan', c => c.leads === true], favourite: ['Titelfavoriter', c => c.odds === 'favourite'], contender: ['Titelkandidater', c => c.odds === 'contender'], outsider: ['Outsiders', c => c.odds === 'outsider'] };
-const row = (c, s) => `<li><a href="${href(c)}"><i style="background:linear-gradient(90deg,${esc(c.col[0])} 50%,${esc(c.col[1])} 50%)"></i><b>${esc(c.name)}</b><em>${canMeet(c, leg) ? odds(c, leg) : 'Först i playoff'}</em><span>${esc(town(c))}, ${esc(SV[c.assoc])}</span><s>${s === 'beer' ? (c.city.beerSek ? 'Öl ' + c.city.beerSek.kr + ' kr' : 'Ölpris saknas') : s === 'fly' ? 'från ' + kr(sek(c)[0]) : nf.format(c.km) + ' km'}</s><small class="tags">${tags(c)}${guideOf(c) ? '<span class="tag t-guide">Djupguide</span>' : neutral(c) ? '<span class="tag t-guide">Troligen neutral arena</span>' : ''}</small></a></li>`;
+const row = (c, s) => `<li><a href="${href(c)}"><i style="background:linear-gradient(90deg,${esc(c.col[0])} 50%,${esc(c.col[1])} 50%)"></i><b>${esc(c.name)}</b><em>${canMeet(c, leg) ? odds(c, leg) : 'Först i playoff'}</em><span>${esc(town(c))}, ${esc(SV[c.assoc])}</span><s>${bare(c) ? '' : s === 'beer' ? (c.city.beerSek ? 'Öl ' + c.city.beerSek.kr + ' kr' : 'Ölpris saknas') : s === 'fly' ? 'från ' + kr(sek(c)[0]) : nf.format(c.km) + ' km'}</s><small class="tags">${tags(c)}${guideOf(c) ? '<span class="tag t-guide">Djupguide</span>' : neutral(c) ? '<span class="tag t-guide">Troligen neutral arena</span>' : ''}</small></a></li>`;
 // Search without accents, so that gyor finds Győr and kobenhavn finds København.
 const fold = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[łøđıə]/g, x => ({ 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ı': 'i', 'ə': 'a' })[x]);
 function list() {
-  const q = fold(document.getElementById('q').value.trim()), s = document.getElementById('sort').value, b = c => c.city.beerSek?.kr ?? 999, f = c => sek(c)[0] + sek(c)[1];
-  const cmp = { p: (a, c) => val(c, leg) - val(a, leg), km: (a, c) => a.km - c.km, far: (a, c) => c.km - a.km, beer: (a, c) => b(a) - b(c), fly: (a, c) => f(a) - f(c), name: (a, c) => a.name.localeCompare(c.name, 'sv') }[s];
+  const q = fold(document.getElementById('q').value.trim()), s = document.getElementById('sort').value, b = c => bare(c) ? 1e6 : c.city.beerSek?.kr ?? 999, f = c => bare(c) ? 1e6 : sek(c)[0] + sek(c)[1];
+  const cmp = { p: (a, c) => val(c, leg) - val(a, leg), km: (a, c) => bare(a) - bare(c) || a.km - c.km, far: (a, c) => bare(a) - bare(c) || c.km - a.km, beer: (a, c) => b(a) - b(c), fly: (a, c) => f(a) - f(c), name: (a, c) => a.name.localeCompare(c.name, 'sv') }[s];
   const all = clubs.filter(c => fold([c.name, c.city.name, town(c), SV[c.assoc], c.id.replace(/-/g, ' ')].join(' ')).includes(q) && TAGF[tagF][1](c)).sort(cmp), low = all.filter(c => canMeet(c, leg) && !seen(c, leg)), out = q ? all.filter(c => !canMeet(c, leg)) : [];
   const l = [...all.filter(c => seen(c, leg)), ...(rare || q ? low : []), ...out], more = document.getElementById('rare');
   more.hidden = rare || !!q || !low.length; more.textContent = `Visa även ${low.length} klubbar med mycket liten chans`;
@@ -334,7 +337,12 @@ function city(k) {
 // ---------- short guide ----------
 function club(id) {
   const c = byId[id], v = c.venue, t = v || c.travel, other = cityGuide(c), l = a => a && a.length ? a.map(esc).join(', ') : 'Uppgift saknas';
-  const near = clubs.filter(x => x.id !== id).map(x => [x, Math.hypot(x.xy[0] - c.xy[0], x.xy[1] - c.xy[1])]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  if (bare(c)) {
+    app.innerHTML = `<div><section class="band pathw"><div class="in"><h1>${esc(c.name)}</h1><p class="lede">${esc(SV[c.assoc])}. ${c.status === 'qualified' ? 'Klar mästare.' : `Titelchans ${titleProc(c)}.`}</p><div class="tags" style="margin-top:14px">${tags(c)}</div></div></section>
+  <section class="band warn" style="padding-block:24px"><div class="in"><h3>Matchen spelas troligen på neutral arena</h3><p class="lede">${esc(c.city.advisory)}</p>${c.city.advSrc ? `<p class="src">Källa: <a href="${esc(c.city.advSrc[1])}">${esc(c.city.advSrc[0])}</a></p>` : ''}</div></section>${skips(c)}${boxes(c)}</div>`;
+    return;
+  }
+  const near = clubs.filter(x => x.id !== id && !bare(x)).map(x => [x, Math.hypot(x.xy[0] - c.xy[0], x.xy[1] - c.xy[1])]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   app.innerHTML = `<div><section class="band pathw"><div class="in"><h1>${esc(town(c))}</h1><p class="lede">${esc(c.name)}, ${esc(SV[c.assoc])}. ${esc(c.oneLiner)}${c.entryNote ? ' ' + esc(c.entryNote) : ''}</p><div class="tags" style="margin-top:14px">${tags(c)}</div></div></section>${facts(c)}${skips(c)}
   ${c.city.advisory && !c.venue ? `<section class="band warn" style="padding-block:24px"><div class="in"><h3>${esc(c.city.advisory)}</h3></div></section>` : ''}
   <section class="band"><div class="in"><h2>Kortguide</h2>${other ? `<p class="lede">Staden har en djupguide. <a href="${url(other)}">Läs guiden till ${esc(GUIDES[other].city)}</a></p>` : `<p class="lede">${neutral(c) ? `${c.id === 'sheriff' ? 'Det är inte klart var Sheriff får spela hemmamatchen.' : esc(c.name) + ' spelar förmodligen hemmamatchen på neutral arena.'} Därför finns ingen djupguide här.` : 'Här saknas en djupguide.'} Uppgifterna är inte kontrollerade mot källa än.</p>`}${items([['Ta sig dit', `${t.direct === 'likely' ? 'Direktflyg finns troligen' : 'Räkna med byte eller kontrollera direktflyg'} till ${esc(t.iata)}. ${esc(v ? v.note : c.travel.via)}`], ['Inresa', esc(v?.entry || c.city.entry)], ...(v ? [] : [['Öl', esc(c.city.beer || 'Uppgift saknas')], ['Äta', l(c.city.eat)], ['Se', l(c.city.see)]]), ['Klubbens meriter', esc(c.honours)], ['Kända namn', l(c.notable)]], ([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`)}</div></section>
